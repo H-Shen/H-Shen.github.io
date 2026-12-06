@@ -1,0 +1,75 @@
+{
+  "name": "Haohu Shen",
+  "handle": "H-Shen",
+  "headline": "Engineering at the edge of computation.",
+  "description": "Exploring algorithms, systems, accelerated computing, and intelligent infrastructure.",
+  "github": "https://github.com/H-Shen",
+  "site": "https://h-shen.github.io",
+  "interests": [
+    "Algorithms & data structures",
+    "Systems engineering",
+    "Accelerated computing",
+    "AI infrastructure"
+  ],
+  "collaboration": "Open to technical discussion, reproducible research, and open-source collaboration.",
+  "projects": [
+    {
+      "slug": "space-saving",
+      "name": "Space-Saving",
+      "category": "Algorithms / Data streams",
+      "summary": "A C++26 reproduction of frequent and top-k element algorithms for data streams, with an exact reference implementation.",
+      "details": "Implements the Stream-Summary data structure and several comparison algorithms from the ICDT 2005 paper. The repository includes a worked example and Zipf experiment.",
+      "source": "https://github.com/H-Shen/space-saving-cpp-reproduce",
+      "reference": "https://doi.org/10.1007/978-3-540-30570-5_27",
+      "tags": [
+        "C++26",
+        "Top-k",
+        "Reproducibility"
+      ],
+      "visual": "stream"
+    },
+    {
+      "slug": "triangle-counting",
+      "name": "Triangle Counting",
+      "category": "Graphs / Parallel computing",
+      "summary": "Reproduction of cover edge-based triangle-counting algorithms and selected experiments.",
+      "details": "Uses C++23 and OpenMP, with seeded fuzz tests, graph benchmarks and independent bitset-based verification documented in the repository.",
+      "source": "https://github.com/H-Shen/cetc-cpp-reproduce",
+      "reference": "https://arxiv.org/abs/2403.02997",
+      "tags": [
+        "C++23",
+        "OpenMP",
+        "Graphs"
+      ],
+      "visual": "graph"
+    },
+    {
+      "slug": "cache-library",
+      "name": "Cache Library",
+      "category": "Systems / Data structures",
+      "summary": "A header-only C++20 cache library with multiple eviction policies and an optional concurrent wrapper.",
+      "details": "Includes FIFO, LRU, LFU, random and weighted replacement strategies. A shared-mutex wrapper provides optional synchronization.",
+      "source": "https://github.com/H-Shen/cachebench-cpp",
+      "tags": [
+        "C++20",
+        "Concurrency",
+        "Caching"
+      ],
+      "visual": "grid"
+    },
+    {
+      "slug": "cpp26-skeleton",
+      "name": "C++26 Project Skeleton",
+      "category": "Tooling / Modern C++",
+      "summary": "A minimal cross-platform project template centered on named modules and Xmake.",
+      "details": "Documents reference toolchains on Linux, macOS and Windows, and uses named modules as the project interface boundary.",
+      "source": "https://github.com/H-Shen/cpp-26-project-skeleton",
+      "tags": [
+        "C++26",
+        "Xmake",
+        "Modules"
+      ],
+      "visual": "modules"
+    }
+  ]
+}

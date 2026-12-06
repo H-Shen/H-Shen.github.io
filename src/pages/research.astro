@@ -1,0 +1,4 @@
+---
+import Base from '../layouts/Base.astro';import site from '../data/site.json';
+---
+<Base title="Research — Haohu Shen"><article class="shell detail"><div class="eyebrow">RESEARCH / INTERESTS</div><h1>Research directions.</h1><p class="lead">Technical interests and public reproducibility projects.</p><ul>{site.interests.map(t=><li>{t}</li>)}</ul><h2>Reproducibility work</h2>{site.projects.filter(p=>p.reference).map(p=><section><h3><a href={'/work/'+p.slug+'/'}>{p.name} ↗</a></h3><p>{p.summary}</p><a href={p.reference}>Original paper ↗</a></section>)}</article></Base>

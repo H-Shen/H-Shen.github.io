@@ -1,0 +1,4 @@
+---
+import Base from '../layouts/Base.astro';import site from '../data/site.json';
+---
+<Base title="About — Haohu Shen"><article class="shell detail"><div class="eyebrow">ABOUT / COLLABORATION</div><h1>{site.name}</h1><p class="lead">{site.description}</p><h2>Technical interests</h2><ul>{site.interests.map(t=><li>{t}</li>)}</ul><h2>Collaboration</h2><p>{site.collaboration}</p><a class="primary" href={site.github}>GitHub profile ↗</a></article></Base>
