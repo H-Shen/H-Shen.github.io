@@ -22,10 +22,10 @@ nav a:hover,.secondary:hover,.footer a:hover{color:var(--ink)}
 .hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line);min-height:650px;display:grid;align-items:end}
 .hero-art{position:absolute;inset:0;z-index:-1;overflow:hidden;mask-image:linear-gradient(#000 0%,#000 40%,transparent 98%)}
 
-.hero-art::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#d88473 5%,#b4a4cb 50%,#82b9a8 95%);mask-image:radial-gradient(circle,#000 0.65px,#000c 1.15px,#0004 1.8px,transparent 2.35px),radial-gradient(ellipse 65% 27% at 58% 33%,#000 0%,#0009 45%,transparent 95%);mask-size:10px 10px,100% 100%;mask-composite:intersect;opacity:.65}
+.hero-art::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#d88473 5%,#b4a4cb 50%,#82b9a8 95%);mask-image:radial-gradient(circle,#000 0px,#000b .95px,#0005 1.9px,#0001 3px,transparent 3.7px),radial-gradient(ellipse 65% 27% at 58% 33%,#000 0%,#0009 45%,transparent 95%);mask-size:10px 10px,100% 100%;mask-composite:intersect;opacity:.65;filter:blur(1px)}
 
 .hero-art.is-rendered::before{display:none}
-.hero-art canvas{width:100%;height:100%;display:block}
+.hero-art canvas{width:100%;height:100%;display:block;filter:blur(clamp(.75px,.13vw,1.45px))}
 .art-grid{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#191817b0,transparent 65%)}
 .hero-content{position:relative;width:100%;padding-top:210px;padding-bottom:28px}
 .eyebrow,.section-label,.hero-meta,.project-art>span,.tags,.motion{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.72rem;letter-spacing:.10em;color:var(--muted);text-transform:uppercase}
