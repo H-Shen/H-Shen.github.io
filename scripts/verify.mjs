@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {readFile,readdir} from 'node:fs/promises';
 const read=p=>readFile(new URL('../dist/'+p,import.meta.url),'utf8');
 const data=JSON.parse(await readFile(new URL('../src/data/site.json',import.meta.url),'utf8'));
 const index=await read('index.html');
@@ -31,4 +31,6 @@ assert.ok(!sitemap.includes('/agents/'));
 assert.ok(index.includes('application/ld+json'));
 for(const token of ['hero-line-first','hero-line-second','surface-light','surface-dark']) assert.ok(index.includes(token),token);
 assert.ok((await read('robots.txt')).includes('Sitemap:'));
-console.log('Static content, single agent entry point and compatibility checks passed.');
+const assets=await readdir(new URL('../dist/',import.meta.url),{recursive:true});
+assert.ok(assets.some(path=>/manrope-latin-wght-normal.*\.woff2$/.test(path)),'Self-hosted Manrope Latin font must be emitted');
+console.log('Static content, single agent entry point, bundled font and compatibility checks passed.');

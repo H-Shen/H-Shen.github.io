@@ -6,7 +6,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 button{font:inherit}
 p{line-height:1.7}
 h1,h2,h3,p{margin-top:0}
-h1,h2,h3{font-weight:500;letter-spacing:-.045em}
+h1,h2,h3{font-family:'Manrope Variable',Inter,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;font-weight:500;letter-spacing:-.035em}
 h1{font-size:clamp(3rem,7.5vw,7rem);line-height:1.02;margin-bottom:25px}
 h2{font-size:clamp(2rem,4.2vw,3.8rem);line-height:1.08;margin-bottom:20px}
 h3{font-size:1.65rem;line-height:1.2}
@@ -107,7 +107,7 @@ nav{gap:12px;font-size:.75rem}
 .hero-art{mask-image:linear-gradient(#000 0%,#000 58%,transparent 100%)}
 .art-grid{background:linear-gradient(90deg,#0c0c0dc9 0%,#0c0c0d50 52%,transparent 100%)}
 .hero-content{padding-top:clamp(170px,25vh,265px);padding-bottom:32px}
-.hero-title{font-size:clamp(3rem,7.05vw,6.5rem);font-weight:450;line-height:1.10;letter-spacing:-.055em;max-width:1100px;margin-bottom:28px}
+.hero-title{font-size:clamp(3rem,7.05vw,6.5rem);font-weight:400;line-height:1.10;letter-spacing:-.035em;max-width:1100px;margin-bottom:28px}
 /* Keep the gradient paint box large enough for glyph descenders and font fallback. */
 .hero-line{display:block;width:fit-content;max-width:100%;color:#f6e2bf;padding-block:.04em .14em}
 .hero-line-first{margin-bottom:-.08em}
@@ -140,7 +140,7 @@ nav{gap:12px;font-size:.75rem}
 .surface-light .intro{color:#57575d}
 .surface-dark .section{padding-block:clamp(90px,12vw,160px)}
 .footer{padding-block:48px}
-.section h2{font-weight:450;letter-spacing:-.055em}
+.section h2{font-weight:450;letter-spacing:-.035em}
 /* Focus reveal: no JS dependency, no hidden content when motion is disabled. */
 @keyframes resolve-text{
   from{opacity:0;filter:blur(14px);transform:translateY(12px)}
@@ -162,7 +162,7 @@ nav{gap:12px;font-size:.75rem}
   .nav{height:auto;min-height:68px}
   .hero{min-height:610px}
   .hero-content{padding-top:165px}
-  .hero-title{font-size:clamp(2.5rem,9.6vw,4rem);letter-spacing:-.045em}
+  .hero-title{font-size:clamp(2.5rem,9.6vw,4rem);letter-spacing:-.035em}
   .hero-meta{padding-top:55px}
   .surface-light .section,.surface-dark .section{padding-block:64px}
   .surface-light .project-body{padding:23px}
