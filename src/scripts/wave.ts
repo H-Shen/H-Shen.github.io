@@ -11,23 +11,26 @@ if(canvas&&button){
  uniform float time;
  out vec4 color;
  void main(){
- vec2 uv=gl_FragCoord.xy/resolution;
- vec2 px=gl_FragCoord.xy/resolution.y;
- float y=uv.y;
- float x=uv.x;
- float center=.62+.14*sin(x*6.0+time*.40)+.075*sin(x*10.0-time*.23);
- float bend=sin(x*3.5+0.7+time*.10);
- float spread=.07+.20*abs(bend);
- float wave=(y-center)/spread;
- float lines=1.0-smoothstep(.05,.24,abs(fract(wave*12.0+.5)-.5));
- float envelope=exp(-wave*wave*3.4);
- float fade=smoothstep(.0,.18,x)*(1.0-smoothstep(.89,1.0,x));
- vec2 grid=fract(px*78.0)-.5;
- float dots=1.0-smoothstep(.075,.18,length(grid));
- float glow=exp(-wave*wave*6.0)*.12;
- float intensity=(lines*envelope*.31+dots*envelope*.56+glow)*fade;
- vec3 hue=mix(vec3(.66,.69,.83),vec3(.49,.53,.78),x);
- color=vec4(hue,clamp(intensity,0.0,.85));
+   // Every visible pixel belongs to a discrete dot; no wave strokes or glow.
+   vec2 grid=gl_FragCoord.xy/resolution.y*73.0;
+   vec2 cell=floor(grid)+0.5;
+   vec2 local=grid-cell;
+   vec2 uv=cell*resolution.y/73.0/resolution;
+   float x=uv.x;
+   float y=uv.y;
+   float phase=x*6.2831853-time*.45;
+   float crest=.63+.13*sin(phase)+.055*sin(x*12.0+time*.24);
+   float width=.085+.035*(.5+.5*sin(x*4.0+time*.15));
+   float field=exp(-pow((y-crest)/width,2.0)*.65);
+   float pulse=.5+.5*sin(x*13.0+y*9.0-time*.72);
+   float fade=smoothstep(0.02,.18,x)*(1.0-smoothstep(.94,1.0,x));
+   float strength=field*fade*(.68+.32*pulse);
+   float radius=mix(.055,.265,strength);
+   float aa=max(fwidth(length(local)),.025);
+   float dotMask=1.0-smoothstep(max(radius-aa*.5,0.0),radius+aa*.5,length(local));
+   float alpha=dotMask*mix(.025,.92,strength)*fade;
+   vec3 ink=mix(vec3(.65,.52,.36),vec3(.95,.87,.73),strength);
+   color=vec4(ink,alpha);
  }`;
  const compile=(kind:number,source:string)=>{const s=gl.createShader(kind);if(!s)return null;gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){gl.deleteShader(s);return null;}return s;};
  const v=compile(gl.VERTEX_SHADER,vs),f=compile(gl.FRAGMENT_SHADER,fs);
@@ -41,12 +44,12 @@ if(canvas&&button){
  const stop=()=>{cancelAnimationFrame(raf);raf=0;last=0;};
  const tick=(now:number)=>{raf=0;if(paused||!visible||document.hidden){last=0;return;}if(last)elapsed+=Math.min((now-last)/1000,.05);last=now;draw();raf=requestAnimationFrame(tick);};
  const start=()=>{if(!raf&&!paused&&visible&&!document.hidden)raf=requestAnimationFrame(tick);};
- button.hidden=false;sync();draw();start();
+ button.hidden=false;sync();draw();canvas.parentElement?.classList.add('is-rendered');start();
  button.addEventListener('click',()=>{paused=!paused;sync();if(paused)stop();else start();});
  reduced.addEventListener('change',()=>{paused=reduced.matches;sync();if(paused)stop();else start();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
  new ResizeObserver(draw).observe(canvas);new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)start();else stop();}).observe(canvas);
- canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();stop();button.hidden=true;canvas.style.visibility='hidden';});
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();stop();button.hidden=true;canvas.style.visibility='hidden';canvas.parentElement?.classList.remove('is-rendered');});
  } }
  }
 }
