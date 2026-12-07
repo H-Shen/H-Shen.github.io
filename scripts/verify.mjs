@@ -1,2 +1,33 @@
-import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
-const read=p=>readFile(new URL('../dist/'+p,import.meta.url),'utf8');const data=JSON.parse(await readFile(new URL('../src/data/site.json',import.meta.url),'utf8'));const profile=JSON.parse(await read('api/v1/profile.json'));assert.equal(profile.name,data.name);const projects=JSON.parse(await read('api/v1/projects.json'));assert.deepEqual(projects,data.projects);const index=await read('index.html');const llms=await read('llms.txt');const full=await read('llms-full.txt');const sitemap=await read('sitemap.xml');for(const p of projects){assert.ok(index.includes(p.name));assert.ok(llms.includes('/markdown/'+p.slug+'.md'));assert.ok(full.includes(p.summary));assert.ok(sitemap.includes('/work/'+p.slug+'/'));assert.deepEqual(JSON.parse(await read('api/v1/projects/'+p.slug+'.json')),p);assert.ok((await read('markdown/'+p.slug+'.md')).includes(p.source));assert.ok((await read('work/'+p.slug+'/index.html')).includes(p.source));}for(const p of ['about','agents','research'])assert.ok((await read(p+'/index.html')).includes('<main'));assert.ok(index.includes('application/ld+json'));assert.ok((await read('robots.txt')).includes('Sitemap:'));console.log('Static content and agent endpoint checks passed.');
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+const read=p=>readFile(new URL('../dist/'+p,import.meta.url),'utf8');
+const data=JSON.parse(await readFile(new URL('../src/data/site.json',import.meta.url),'utf8'));
+const index=await read('index.html');
+const llms=await read('llms.txt');
+const sitemap=await read('sitemap.xml');
+assert.equal(await read('llms-full.txt'),llms);
+for(const value of [data.name,data.headline,data.description,data.site,data.github,data.collaboration,...data.interests]) assert.ok(llms.includes(value),value);
+for(const p of data.projects){
+  for(const value of [p.name,p.category,p.summary,p.details,p.source,...p.tags,...(p.reference?[p.reference]:[])]) assert.ok(llms.includes(value),value);
+  assert.ok(llms.includes(data.site+'/work/'+p.slug+'/'));
+  assert.ok(index.includes(p.name));
+  assert.ok(sitemap.includes('/work/'+p.slug+'/'));
+  assert.deepEqual(JSON.parse(await read('api/v1/projects/'+p.slug+'.json')),p);
+  assert.ok((await read('markdown/'+p.slug+'.md')).includes(p.source));
+  assert.ok((await read('work/'+p.slug+'/index.html')).includes(p.source));
+}
+assert.deepEqual(JSON.parse(await read('api/v1/projects.json')),data.projects);
+const {projects,...profile}=data;
+assert.deepEqual(JSON.parse(await read('api/v1/profile.json')),profile);
+for(const path of ['index.html','about/index.html','research/index.html','agents/index.html',...data.projects.map(p=>'work/'+p.slug+'/index.html')]){
+  const html=await read(path);
+  assert.ok(html.includes('<main'));
+  assert.ok(html.includes('href="/llms.txt"'));
+  assert.ok(!/href="\/(?:agents\/|api\/|markdown\/|llms-full\.txt)/.test(html),path+' advertises legacy endpoints');
+}
+assert.ok(!llms.includes('/api/v1/'));
+assert.ok(!llms.includes('/markdown/'));
+assert.ok(!sitemap.includes('/agents/'));
+assert.ok(index.includes('application/ld+json'));
+assert.ok((await read('robots.txt')).includes('Sitemap:'));
+console.log('Static content, single agent entry point and compatibility checks passed.');
