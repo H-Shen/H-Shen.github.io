@@ -21,7 +21,8 @@ if(canvas&&button){
    float phase=x*6.2831853-time*.45;
    float crest=.63+.13*sin(phase)+.055*sin(x*12.0+time*.24);
    float width=.085+.035*(.5+.5*sin(x*4.0+time*.15));
-   float field=exp(-pow((y-crest)/width,2.0)*.65);
+   float distanceFromCrest=(y-crest)/width;
+   float field=exp(-distanceFromCrest*distanceFromCrest*.65);
    float pulse=.5+.5*sin(x*13.0+y*9.0-time*.72);
    float fade=smoothstep(0.02,.18,x)*(1.0-smoothstep(.94,1.0,x));
    float strength=field*fade*(.68+.32*pulse);
