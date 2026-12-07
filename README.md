@@ -1,6 +1,6 @@
 # H-Shen.github.io
 
-Personal engineering and research website. Astro static build, custom WebGL 2 dot-grid/wave hero with reduced-motion and non-WebGL fallback, and no runtime services.
+Personal engineering and research website. Astro static build, custom WebGL 2 dot-matrix hero with a traveling wave of dot sizes and brightness (no continuous wave strokes) with reduced-motion and non-WebGL fallback, and no runtime services.
 
 ## Development
 
