@@ -29,5 +29,6 @@ assert.ok(!llms.includes('/api/v1/'));
 assert.ok(!llms.includes('/markdown/'));
 assert.ok(!sitemap.includes('/agents/'));
 assert.ok(index.includes('application/ld+json'));
+for(const token of ['hero-line-first','hero-line-second','surface-light','surface-dark']) assert.ok(index.includes(token),token);
 assert.ok((await read('robots.txt')).includes('Sitemap:'));
 console.log('Static content, single agent entry point and compatibility checks passed.');
