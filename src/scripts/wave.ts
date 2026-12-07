@@ -30,7 +30,14 @@ if(canvas&&button){
    float aa=max(fwidth(length(local)),.025);
    float dotMask=1.0-smoothstep(max(radius-aa*.5,0.0),radius+aa*.5,length(local));
    float alpha=dotMask*mix(.025,.92,strength)*fade;
-   vec3 ink=mix(vec3(.65,.52,.36),vec3(.95,.87,.73),strength);
+   // Muted terracotta, lilac and sage travel across the dot field.
+   vec3 coral=vec3(.88,.47,.38);
+   vec3 lilac=vec3(.66,.56,.79);
+   vec3 sage=vec3(.43,.72,.65);
+   float huePosition=clamp(x+.09*sin(time*.12+y*3.0),0.0,1.0);
+   vec3 ink=mix(coral,lilac,smoothstep(.10,.55,huePosition));
+   ink=mix(ink,sage,smoothstep(.52,.95,huePosition));
+   ink=mix(ink,vec3(.93,.89,.85),.12*strength);
    color=vec4(ink,alpha);
  }`;
  const compile=(kind:number,source:string)=>{const s=gl.createShader(kind);if(!s)return null;gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){gl.deleteShader(s);return null;}return s;};
