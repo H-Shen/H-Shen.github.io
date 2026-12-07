@@ -22,7 +22,7 @@ nav a:hover,.secondary:hover,.footer a:hover{color:var(--ink)}
 .hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line);min-height:650px;display:grid;align-items:end}
 .hero-art{position:absolute;inset:0;z-index:-1;overflow:hidden;mask-image:linear-gradient(#000 0%,#000 40%,transparent 98%)}
 
-.hero-art::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#d88473 5%,#b4a4cb 50%,#82b9a8 95%);mask-image:radial-gradient(circle,#000 1.25px,transparent 1.85px),radial-gradient(ellipse 65% 27% at 58% 33%,#000 0%,#0009 45%,transparent 95%);mask-size:10px 10px,100% 100%;mask-composite:intersect;opacity:.65}
+.hero-art::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#d88473 5%,#b4a4cb 50%,#82b9a8 95%);mask-image:radial-gradient(circle,#000 0.65px,#000c 1.15px,#0004 1.8px,transparent 2.35px),radial-gradient(ellipse 65% 27% at 58% 33%,#000 0%,#0009 45%,transparent 95%);mask-size:10px 10px,100% 100%;mask-composite:intersect;opacity:.65}
 
 .hero-art.is-rendered::before{display:none}
 .hero-art canvas{width:100%;height:100%;display:block}

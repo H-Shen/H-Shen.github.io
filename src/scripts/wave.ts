@@ -2,7 +2,7 @@ const canvas=document.querySelector<HTMLCanvasElement>('#wave');
 const button=document.querySelector<HTMLButtonElement>('#motion');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 if(canvas&&button){
- const gl=canvas.getContext('webgl2',{alpha:true,antialias:false,powerPreference:'low-power'});
+ const gl=canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:false,antialias:false,powerPreference:'low-power'});
  if(gl){
  const vs='#version 300 es\nvoid main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.0-1.0,0.0,1.0);}';
  const fs=`#version 300 es
@@ -11,7 +11,7 @@ if(canvas&&button){
  uniform float time;
  out vec4 color;
  void main(){
-   // Every visible pixel belongs to a discrete dot; no wave strokes or glow.
+   // Every visible pixel belongs to a discrete, softly focused dot.
    vec2 grid=gl_FragCoord.xy/resolution.y*73.0;
    vec2 cell=floor(grid)+0.5;
    vec2 local=grid-cell;
@@ -27,9 +27,14 @@ if(canvas&&button){
    float fade=smoothstep(0.02,.18,x)*(1.0-smoothstep(.94,1.0,x));
    float strength=field*fade*(.68+.32*pulse);
    float radius=mix(.055,.265,strength);
-   float aa=max(fwidth(length(local)),.025);
-   float dotMask=1.0-smoothstep(max(radius-aa*.5,0.0),radius+aa*.5,length(local));
-   float alpha=dotMask*mix(.025,.92,strength)*fade;
+   float d=length(local);
+   float aa=max(fwidth(d),.025);
+   // A compact soft edge and satin face, confined to each cell.
+   float feather=clamp(aa*.65+.035,.065,.125);
+   float outer=min(radius+feather,.43);
+   float dotMask=1.0-smoothstep(max(radius-feather*.65,0.0),outer,d);
+   float face=1.0-smoothstep(0.0,max(radius,.055),d);
+   float alpha=dotMask*mix(.025,.86,strength)*fade;
    // Muted terracotta, lilac and sage travel across the dot field.
    vec3 coral=vec3(.88,.47,.38);
    vec3 lilac=vec3(.66,.56,.79);
@@ -38,6 +43,9 @@ if(canvas&&button){
    vec3 ink=mix(coral,lilac,smoothstep(.10,.55,huePosition));
    ink=mix(ink,sage,smoothstep(.52,.95,huePosition));
    ink=mix(ink,vec3(.93,.89,.85),.12*strength);
+   // Diffuse highlight rather than a glossy rim or an external halo.
+   float satin=face*(.68+.32*clamp(.5+local.y/max(radius,.055)*.5,0.0,1.0));
+   ink=mix(ink,vec3(.97,.94,.92),.23*satin*strength);
    color=vec4(ink,alpha);
  }`;
  const compile=(kind:number,source:string)=>{const s=gl.createShader(kind);if(!s)return null;gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)){gl.deleteShader(s);return null;}return s;};
