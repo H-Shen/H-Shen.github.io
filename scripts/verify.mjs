@@ -3,6 +3,11 @@ import {readFile,readdir} from 'node:fs/promises';
 const read=p=>readFile(new URL('../dist/'+p,import.meta.url),'utf8');
 const data=JSON.parse(await readFile(new URL('../src/data/site.json',import.meta.url),'utf8'));
 const index=await read('index.html');
+const slots=JSON.parse(await readFile(new URL('../src/data/homepage-projects.json',import.meta.url),'utf8'));
+const cards=[...index.matchAll(/<a class="project-link" href="\/work\/([^"/]+)\/"/g)].map(match=>match[1]);
+assert.equal(slots.length,4,'Homepage must retain four project slots');
+assert.deepEqual(cards,slots,'Homepage cards must match configured slots in order');
+for(const slug of slots) assert.ok(data.projects.some(p=>p.slug===slug),'Unknown homepage project: '+slug);
 const llms=await read('llms.txt');
 const sitemap=await read('sitemap.xml');
 assert.equal(await read('llms-full.txt'),llms);
@@ -10,7 +15,7 @@ for(const value of [data.name,data.headline,data.description,data.site,data.gith
 for(const p of data.projects){
   for(const value of [p.name,p.category,p.summary,p.details,p.source,...p.tags,...(p.reference?[p.reference]:[])]) assert.ok(llms.includes(value),value);
   assert.ok(llms.includes(data.site+'/work/'+p.slug+'/'));
-  assert.ok(index.includes(p.name));
+  if(slots.includes(p.slug)) assert.ok(index.includes(p.name));
   assert.ok(sitemap.includes('/work/'+p.slug+'/'));
   assert.deepEqual(JSON.parse(await read('api/v1/projects/'+p.slug+'.json')),p);
   assert.ok((await read('markdown/'+p.slug+'.md')).includes(p.source));
