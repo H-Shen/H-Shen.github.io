@@ -1,5 +1,5 @@
 import site from '../data/site.json';
-export const projectMarkdown=(p:(typeof site.projects)[number])=>['# '+p.name,p.category,p.summary,p.details,'Tags: '+p.tags.join(', '),'Source: '+p.source,p.reference?'Reference: '+p.reference:''].filter(Boolean).join('\n\n')+'\n';
+export const projectMarkdown=(p:(typeof site.projects)[number])=>['# '+p.name,p.category,p.summary,p.details,'Tags: '+p.tags.join(', '),'Source: '+p.source,p.reference?'Reference: '+p.reference:'',p.upstream?'Upstream issue: '+p.upstream:''].filter(Boolean).join('\n\n')+'\n';
 export const profileMarkdown=()=>['# '+site.name,site.description,'## Technical interests',...site.interests.map(x=>'- '+x),'## Collaboration',site.collaboration,'GitHub: '+site.github].join('\n\n')+'\n';
 
 /** Complete public website context, without requiring additional requests. */
@@ -23,7 +23,8 @@ export const agentMarkdown=()=>[
     'Tags: '+p.tags.join(', '),
     'Project page: '+site.site+'/work/'+p.slug+'/',
     'Source: '+p.source,
-    ...(p.reference?['Original paper: '+p.reference]:[])
+    ...(p.reference?['Original paper: '+p.reference]:[]),
+    ...(p.upstream?['Upstream issue: '+p.upstream]:[])
   ]),
   '## Collaboration and contact',
   site.collaboration,

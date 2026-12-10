@@ -13,13 +13,18 @@ const sitemap=await read('sitemap.xml');
 assert.equal(await read('llms-full.txt'),llms);
 for(const value of [data.name,data.headline,data.description,data.site,data.github,data.collaboration,...data.interests]) assert.ok(llms.includes(value),value);
 for(const p of data.projects){
-  for(const value of [p.name,p.category,p.summary,p.details,p.source,...p.tags,...(p.reference?[p.reference]:[])]) assert.ok(llms.includes(value),value);
+  for(const value of [p.name,p.category,p.summary,p.details,p.source,...p.tags,...(p.reference?[p.reference]:[]),...(p.upstream?[p.upstream]:[])]) assert.ok(llms.includes(value),value);
   assert.ok(llms.includes(data.site+'/work/'+p.slug+'/'));
   if(slots.includes(p.slug)) assert.ok(index.includes(p.name));
   assert.ok(sitemap.includes('/work/'+p.slug+'/'));
   assert.deepEqual(JSON.parse(await read('api/v1/projects/'+p.slug+'.json')),p);
   assert.ok((await read('markdown/'+p.slug+'.md')).includes(p.source));
-  assert.ok((await read('work/'+p.slug+'/index.html')).includes(p.source));
+  const page=await read('work/'+p.slug+'/index.html');
+  assert.ok(page.includes(p.source));
+  if(p.upstream){
+    assert.ok(page.includes(p.upstream));
+    assert.ok((await read('markdown/'+p.slug+'.md')).includes(p.upstream));
+  }
 }
 assert.deepEqual(JSON.parse(await read('api/v1/projects.json')),data.projects);
 const {projects,...profile}=data;

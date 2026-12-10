@@ -70,6 +70,22 @@
         "Modules"
       ],
       "visual": "modules"
+    },
+    {
+      "slug": "gcc-warray-bounds-false-positive",
+      "name": "GCC -Warray-bounds False Positive",
+      "category": "Compiler diagnostics / Bug reproduction",
+      "summary": "A bounds-checked C++ vector access still triggers an out-of-bounds diagnostic under optimization. Reduced to a minimal reproducer and verified across six stable GCC releases.",
+      "details": "A size guard returns before an out-of-range index can reach a std::vector<std::pair<int, int>> access. Nevertheless, GCC emits -Warray-bounds when compiling the inlined call at -O2. The unchanged C++23 reproducer was tested using official Linux x86-64 Docker images for GCC 13.3.0, 13.5.0, 14.2.0, 14.4.0, 15.3.0 and 16.2.0; all six reproduced the false positive as of December 10, 2026. A pinned CI matrix checks for the expected diagnostic at the guarded access, rather than accepting arbitrary compilation failures. The investigation matches upstream GCC PR 110620 and its documented warning-pass timing issue. This is a reproduction and regression-tracking case study, not a compiler fix.",
+      "source": "https://github.com/H-Shen/gcc-warray-bounds-false-positive",
+      "upstream": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=110620",
+      "tags": [
+        "C++23",
+        "GCC",
+        "Compiler Diagnostics",
+        "Reproducibility"
+      ],
+      "visual": "grid"
     }
   ]
 }
