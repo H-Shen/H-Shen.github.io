@@ -167,3 +167,12 @@ nav{gap:12px;font-size:.75rem}
   .surface-light .section,.surface-dark .section{padding-block:64px}
   .surface-light .project-body{padding:23px}
 }
+
+/* A single featured project should not leave an empty grid column. */
+.projects.projects-single{grid-template-columns:minmax(0,1fr)}
+@media(min-width:800px){
+  .projects-single .project-link{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+  .projects-single .project-art{height:auto;min-height:240px}
+  .projects-single .project-body{align-self:center}
+  .projects-single .project-body p{min-height:0}
+}
