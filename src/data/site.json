@@ -118,6 +118,23 @@
         "Exact Top-k"
       ],
       "visual": "tiles"
+    },
+    {
+      "slug": "vmatool",
+      "name": "vmatool",
+      "category": "Linux systems / Observability",
+      "summary": "Diagnose where Linux process and container memory goes, and what grows over time, without restarting or attaching to the target process.",
+      "details": "A Linux command-line memory diagnostics tool that classifies virtual memory mappings and reports RSS, PSS, USS and swap. Snapshot comparisons, time-series monitoring and cgroup accounting help investigate memory growth. Supports eBPF-based mapping attribution, OpenTelemetry export, stable JSON schemas, MCP and A2A integrations for automated diagnostics. Feature availability depends on kernel support and permissions. The documented target is Linux x86-64.",
+      "source": "https://github.com/H-Shen/vmatool",
+      "access": "private",
+      "tags": [
+        "C++",
+        "Linux",
+        "eBPF",
+        "Observability",
+        "MCP"
+      ],
+      "visual": "memory"
     }
   ]
 }

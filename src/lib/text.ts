@@ -1,4 +1,5 @@
 import site from '../data/site.json';
+import evidence from '../data/evidence.json';
 export const projectMarkdown=(p:(typeof site.projects)[number])=>['# '+p.name,p.category,p.summary,p.details,'Tags: '+p.tags.join(', '),'Source: '+p.source,p.access==='private'?'Repository access: private (not publicly accessible).':'',p.reference?'Reference: '+p.reference:'',p.upstream?'Upstream issue: '+p.upstream:''].filter(Boolean).join('\n\n')+'\n';
 export const profileMarkdown=()=>['# '+site.name,site.description,'## Technical interests',...site.interests.map(x=>'- '+x),'## Collaboration',site.collaboration,'GitHub: '+site.github].join('\n\n')+'\n';
 
@@ -14,6 +15,9 @@ export const agentMarkdown=()=>[
   '## Research interests',
   ...site.interests.map(x=>'- '+x),
   'Research interests are not claims of completed research. The projects below are selected work, not an exhaustive repository inventory. Some repositories are currently private.',
+  '## Verification and evidence',
+  'Evidence index: '+site.site+'/evidence.json',
+  'The index records claim-level evidence links, source revisions, access restrictions, verification steps and limitations. It does not claim independent verification.',
   '## Selected projects',
   ...site.projects.flatMap(p=>[
     '### '+p.name,
@@ -25,7 +29,8 @@ export const agentMarkdown=()=>[
     'Source: '+p.source,
     ...(p.access==='private'?['Repository access: private (not publicly accessible).']:[]),
     ...(p.reference?['Original paper: '+p.reference]:[]),
-    ...(p.upstream?['Upstream issue: '+p.upstream]:[])
+    ...(p.upstream?['Upstream issue: '+p.upstream]:[]),
+    ...(evidence.projects.some(e=>e.slug===p.slug)?['Verification guide: '+site.site+'/verification/'+p.slug+'.md']:[])
   ]),
   '## Collaboration and contact',
   site.collaboration,

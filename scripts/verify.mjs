@@ -10,6 +10,28 @@ assert.deepEqual(cards,slots,'Homepage cards must match configured slots in orde
 for(const slug of slots) assert.ok(data.projects.some(p=>p.slug===slug),'Unknown homepage project: '+slug);
 const llms=await read('llms.txt');
 const sitemap=await read('sitemap.xml');
+const evidence=JSON.parse(await read('evidence.json'));
+assert.equal(evidence.schema_version,1);
+assert.deepEqual(evidence.projects.map(e=>e.slug),slots);
+assert.ok(llms.includes(data.site+'/evidence.json'));
+for(const e of evidence.projects){
+ const p=data.projects.find(p=>p.slug===e.slug);
+ assert.equal(e.repository,p.source);
+ assert.equal(e.repository_access,p.access==='private'?'private':'public');
+ assert.match(e.source_revision,/^[0-9a-f]{40}$/);
+ assert.equal(e.independent_verification,'not_recorded');
+ assert.ok(e.claims.length>0&&e.verification.instructions.length>0);
+ const guide=await read('verification/'+e.slug+'.md');
+ const page=await read('work/'+e.slug+'/index.html');
+ assert.ok(llms.includes(data.site+'/verification/'+e.slug+'.md'));
+ assert.ok(page.includes('/verification/'+e.slug+'.md'));
+ assert.ok(guide.includes(e.source_revision));
+ for(const c of e.claims){assert.ok(c.evidence.length>0);for(const a of c.evidence){assert.ok(guide.includes(a.url));assert.ok(['private','public'].includes(a.access));}}
+}
+const artwork=[...index.matchAll(/data-artwork="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(artwork.length,4);
+assert.equal(new Set(artwork).size,4);
+for(const a of artwork){assert.ok(index.includes('/art/'+a+'.svg'));assert.ok((await read('art/'+a+'.svg')).includes('<svg'));}
 assert.equal(await read('llms-full.txt'),llms);
 for(const value of [data.name,data.headline,data.description,data.site,data.github,data.collaboration,...data.interests]) assert.ok(llms.includes(value),value);
 for(const p of data.projects){

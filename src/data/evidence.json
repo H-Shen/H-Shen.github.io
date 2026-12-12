@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "scope": "Featured project claims, not a complete resume or independent audit.",
+  "as_of": "2026-12-12",
+  "verification_policy": "Evidence links identify documented source revisions. Access restrictions, owner-reported results and independently reproduced results are distinct. Website CI checks index consistency, not the projects themselves. Inspect source and commands before executing in a disposable environment.",
+  "projects": [
+    {
+      "slug": "vmatool",
+      "repository": "https://github.com/H-Shen/vmatool",
+      "repository_access": "private",
+      "source_revision": "a6ca9e22d5ec19db1d7758bcda2b6d838602b822",
+      "independent_verification": "not_recorded",
+      "verification_status": "access_required",
+      "claims": [
+        {
+          "id": "vma-memory",
+          "statement": "Classifies Linux mappings and reports memory accounting and growth.",
+          "evidence": [
+            {
+              "kind": "documentation",
+              "url": "https://github.com/H-Shen/vmatool/blob/a6ca9e22d5ec19db1d7758bcda2b6d838602b822/README.md",
+              "access": "private"
+            },
+            {
+              "kind": "validation",
+              "url": "https://github.com/H-Shen/vmatool/blob/a6ca9e22d5ec19db1d7758bcda2b6d838602b822/docs/development.md",
+              "access": "private"
+            }
+          ]
+        },
+        {
+          "id": "vma-agent",
+          "statement": "Provides machine-readable output, schema descriptions, MCP and A2A integration.",
+          "evidence": [
+            {
+              "kind": "interface",
+              "url": "https://github.com/H-Shen/vmatool/blob/a6ca9e22d5ec19db1d7758bcda2b6d838602b822/README.md",
+              "access": "private"
+            },
+            {
+              "kind": "agent-guide",
+              "url": "https://github.com/H-Shen/vmatool/blob/a6ca9e22d5ec19db1d7758bcda2b6d838602b822/docs/agent-guide.md",
+              "access": "private"
+            },
+            {
+              "kind": "validation",
+              "url": "https://github.com/H-Shen/vmatool/blob/a6ca9e22d5ec19db1d7758bcda2b6d838602b822/docs/development.md",
+              "access": "private"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "instructions": [
+          "Obtain authorized access to the repository and check out the specified revision.",
+          "Review README.md and docs/development.md for the Linux toolchain and optional feature requirements.",
+          "Build and run the documented xmake test suite on an isolated Linux host. Inspect the JSON schema tests and live memory-growth scenarios.",
+          "Use a disposable process owned by the tester for a mem/snapshot/diff smoke test. Record the environment and results."
+        ],
+        "expected_result": "Documented unit, schema and live scenario tests pass on a compatible environment; observed memory classifications match the fixtures.",
+        "limitations": [
+          "Linux x86-64; kernel and permission requirements vary by command.",
+          "Do not grant privileged access to production processes solely to run this verification."
+        ],
+        "product_evaluation": "No third-party product evaluation is asserted by this index."
+      }
+    },
+    {
+      "slug": "cutile-exact-topk",
+      "repository": "https://github.com/H-Shen/cuTile-exact-topk",
+      "repository_access": "private",
+      "source_revision": "38828c3bd1b5929d3e894b268497fd1791d757d2",
+      "independent_verification": "not_recorded",
+      "verification_status": "access_required",
+      "claims": [
+        {
+          "id": "gpu-exact",
+          "statement": "Offers exact GPU-resident selection and a batched dynamic ranking index.",
+          "evidence": [
+            {
+              "kind": "api",
+              "url": "https://github.com/H-Shen/cuTile-exact-topk/blob/38828c3bd1b5929d3e894b268497fd1791d757d2/include/cutile_topk/cutile_topk.hpp",
+              "access": "private"
+            },
+            {
+              "kind": "api",
+              "url": "https://github.com/H-Shen/cuTile-exact-topk/blob/38828c3bd1b5929d3e894b268497fd1791d757d2/include/cutile_topk/window.hpp",
+              "access": "private"
+            },
+            {
+              "kind": "documentation",
+              "url": "https://github.com/H-Shen/cuTile-exact-topk/blob/38828c3bd1b5929d3e894b268497fd1791d757d2/README.md",
+              "access": "private"
+            }
+          ]
+        },
+        {
+          "id": "gpu-validation",
+          "statement": "Documents CUB crosschecks and benchmark artifacts for matched workloads.",
+          "evidence": [
+            {
+              "kind": "test-procedure",
+              "url": "https://github.com/H-Shen/cuTile-exact-topk/blob/38828c3bd1b5929d3e894b268497fd1791d757d2/README.md",
+              "access": "private"
+            },
+            {
+              "kind": "benchmark-report",
+              "url": "https://github.com/H-Shen/cuTile-exact-topk/blob/38828c3bd1b5929d3e894b268497fd1791d757d2/benchmark/results/report.md",
+              "access": "private"
+            },
+            {
+              "kind": "raw-measurements",
+              "url": "https://github.com/H-Shen/cuTile-exact-topk/blob/38828c3bd1b5929d3e894b268497fd1791d757d2/benchmark/results/runs.csv",
+              "access": "private"
+            },
+            {
+              "kind": "environment",
+              "url": "https://github.com/H-Shen/cuTile-exact-topk/blob/38828c3bd1b5929d3e894b268497fd1791d757d2/benchmark/results/manifest.json",
+              "access": "private"
+            },
+            {
+              "kind": "stress-report",
+              "url": "https://github.com/H-Shen/cuTile-exact-topk/blob/38828c3bd1b5929d3e894b268497fd1791d757d2/benchmark/results/stress/report.md",
+              "access": "private"
+            },
+            {
+              "kind": "stress-measurements",
+              "url": "https://github.com/H-Shen/cuTile-exact-topk/blob/38828c3bd1b5929d3e894b268497fd1791d757d2/benchmark/results/stress/runs.csv",
+              "access": "private"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "instructions": [
+          "Obtain authorized repository access and check out the specified revision.",
+          "Review CUDA, compiler and GPU requirements in README.md. Use the documented compatible Linux x86-64 environment.",
+          "Follow the documented release build, crosscheck and xmake test procedures; run tests/check_install.sh to validate consumer integration.",
+          "Inspect the benchmark report, manifest and raw measurements. Reproduce selected cells with the documented comparison driver only on an isolated compatible host; compare identical workloads."
+        ],
+        "expected_result": "Exact ordered outputs agree with the comparison oracle for covered cases. Performance measurements must be reported with hardware and workload context.",
+        "limitations": [
+          "Current documented target is sm_89 and CUDA 13.4 or later.",
+          "Performance is workload- and hardware-dependent; benchmark data is owner-reported until independently reproduced."
+        ],
+        "product_evaluation": "No third-party product evaluation is asserted by this index."
+      }
+    },
+    {
+      "slug": "libexacttopk",
+      "repository": "https://github.com/H-Shen/libexacttopk",
+      "repository_access": "private",
+      "source_revision": "371daa512a72c0f18b92112ec507d755b322ed67",
+      "independent_verification": "not_recorded",
+      "verification_status": "access_required",
+      "claims": [
+        {
+          "id": "cpu-exact",
+          "statement": "Provides C and header-only C++23 interfaces for deterministic exact dynamic top-k with selectable backends.",
+          "evidence": [
+            {
+              "kind": "c-api",
+              "url": "https://github.com/H-Shen/libexacttopk/blob/371daa512a72c0f18b92112ec507d755b322ed67/include/exact_topk.h",
+              "access": "private"
+            },
+            {
+              "kind": "cpp-api",
+              "url": "https://github.com/H-Shen/libexacttopk/blob/371daa512a72c0f18b92112ec507d755b322ed67/include/index.hpp",
+              "access": "private"
+            },
+            {
+              "kind": "documentation",
+              "url": "https://github.com/H-Shen/libexacttopk/blob/371daa512a72c0f18b92112ec507d755b322ed67/README.md",
+              "access": "private"
+            }
+          ]
+        },
+        {
+          "id": "cpu-validation",
+          "statement": "Documents reference-model fuzzing, configuration-matrix tests, example integration and benchmark methodology.",
+          "evidence": [
+            {
+              "kind": "test-procedure",
+              "url": "https://github.com/H-Shen/libexacttopk/blob/371daa512a72c0f18b92112ec507d755b322ed67/docs/testing.md",
+              "access": "private"
+            },
+            {
+              "kind": "performance",
+              "url": "https://github.com/H-Shen/libexacttopk/blob/371daa512a72c0f18b92112ec507d755b322ed67/docs/performance.md",
+              "access": "private"
+            },
+            {
+              "kind": "design-decisions",
+              "url": "https://github.com/H-Shen/libexacttopk/blob/371daa512a72c0f18b92112ec507d755b322ed67/DECISION.md",
+              "access": "private"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "instructions": [
+          "Obtain authorized repository access and check out the specified revision.",
+          "Review README.md and docs/testing.md. Configure a compatible Linux x86-64 toolchain.",
+          "Run the documented C++ suites: xmake f -m release --enable_dev=y && xmake build && xmake test.",
+          "Review and run the C API matrix, fuzzing and consumer examples as documented, if resources permit; record skipped checks and reasons.",
+          "Inspect docs/performance.md before running benchmark comparisons."
+        ],
+        "expected_result": "The reference-model and configuration tests agree with expected ordered snapshots, statuses and failure contracts for covered inputs.",
+        "limitations": [
+          "Different backends trade update cost against query cost.",
+          "Full matrix tests can reserve substantial virtual address space; review resource requirements first.",
+          "No universal performance superiority is claimed."
+        ],
+        "product_evaluation": "No third-party product evaluation is asserted by this index."
+      }
+    },
+    {
+      "slug": "gcc-warray-bounds-false-positive",
+      "repository": "https://github.com/H-Shen/gcc-warray-bounds-false-positive",
+      "repository_access": "public",
+      "source_revision": "7be03a891efa8f4c92c0d37906e93d444586bffb",
+      "independent_verification": "not_recorded",
+      "verification_status": "public_reproduction_available",
+      "claims": [
+        {
+          "id": "gcc-reproduction",
+          "statement": "A minimal guarded vector access reproduces the documented GCC warning on six tested releases.",
+          "evidence": [
+            {
+              "kind": "source",
+              "url": "https://github.com/H-Shen/gcc-warray-bounds-false-positive/blob/7be03a891efa8f4c92c0d37906e93d444586bffb/test.cpp",
+              "access": "public"
+            },
+            {
+              "kind": "test-matrix",
+              "url": "https://github.com/H-Shen/gcc-warray-bounds-false-positive/blob/7be03a891efa8f4c92c0d37906e93d444586bffb/.github/workflows/ci.yml",
+              "access": "public"
+            },
+            {
+              "kind": "results",
+              "url": "https://github.com/H-Shen/gcc-warray-bounds-false-positive/blob/7be03a891efa8f4c92c0d37906e93d444586bffb/README.md",
+              "access": "public"
+            },
+            {
+              "kind": "upstream-issue",
+              "url": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=110620",
+              "access": "public"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "instructions": [
+          "Clone the public repository and check out the specified revision.",
+          "Read test.cpp and confirm the early-return bounds guard.",
+          "With a documented GCC release, run g++ -std=c++23 -O2 -Wall -Wextra -Werror -c test.cpp -o /tmp/test.o, or follow the pinned Docker matrix in the README.",
+          "Check that the failure is the expected array-bounds diagnostic at the guarded access, not an unrelated compilation error."
+        ],
+        "expected_result": "The expected diagnostic is reproduced on the six recorded versions. A passing reproduction job means the issue persists, not that GCC is fixed.",
+        "limitations": [
+          "Only the recorded toolchains and conditions are claimed.",
+          "This is a reproduction of a known upstream issue, not an independent discovery or fix."
+        ],
+        "product_evaluation": "No third-party product evaluation is asserted by this index."
+      }
+    }
+  ]
+}

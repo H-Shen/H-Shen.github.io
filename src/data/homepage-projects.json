@@ -1,6 +1,6 @@
 [
-  "gcc-warray-bounds-false-positive",
-  "libexacttopk",
+  "vmatool",
   "cutile-exact-topk",
-  "cpp26-skeleton"
+  "libexacttopk",
+  "gcc-warray-bounds-false-positive"
 ]

@@ -1,0 +1,5 @@
+import type { APIRoute } from 'astro';
+import evidence from '../../data/evidence.json';
+import site from '../../data/site.json';
+export function getStaticPaths(){return evidence.projects.map(e=>({params:{slug:e.slug},props:{entry:e}}));}
+export const GET: APIRoute=({props})=>{const e=props.entry as (typeof evidence.projects)[number];const p=site.projects.find(p=>p.slug===e.slug)!;const lines=['# '+p.name+' — Verification guide','Repository: '+e.repository,'Repository access: '+e.repository_access,'Source revision: '+e.source_revision,'Independent verification: '+e.independent_verification,'## Claims and evidence',...e.claims.flatMap(c=>['### '+c.id,c.statement,...c.evidence.map(a=>'- '+a.kind+': '+a.url+' (access: '+a.access+')')]),'## Verification steps',...e.verification.instructions.map((s,i)=>(i+1)+'. '+s),'## Expected result',e.verification.expected_result,'## Limitations',...e.verification.limitations.map(s=>'- '+s),e.verification.product_evaluation,evidence.verification_policy];return new Response(lines.join('\n\n')+'\n',{headers:{'Content-Type':'text/markdown; charset=utf-8'}});};
