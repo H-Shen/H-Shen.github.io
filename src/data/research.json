@@ -7,7 +7,6 @@
     "Sajal Saha",
     "Liang Chen"
   ],
-  "venue": "PST 2026",
   "category": "AI security / Retrieval robustness",
   "summary": "A controlled empirical study of RAG retrieval robustness, lightweight lexical mitigation, and the relationship between retrieval disruption and downstream answer quality.",
   "details": "Evaluates retrieval robustness across BEIR SciFact and NFCorpus using lexical and pretrained dense retrieval. The study examines mitigation trade-offs, cross-corpus transfer, and downstream answer quality. The public repository contains experiment code, recorded results and uncertainty analysis. The contribution is a scoped empirical study, not a new attack class or a universal defense.",
@@ -18,5 +17,6 @@
     "Information Retrieval",
     "Empirical Evaluation"
   ],
-  "source_revision": "2a3c68223c6292877f4a42082acc7733fea85138"
+  "source_revision": "2a3c68223c6292877f4a42082acc7733fea85138",
+  "publication_status": "Unpublished research"
 }

@@ -316,10 +316,11 @@
         "limitations": [
           "The chosen mitigation operating point is corpus-dependent, not a universal optimum.",
           "Reported results do not establish general real-world effectiveness.",
-          "Venue and authorship are as stated in the repository; proceedings publication has not been independently verified."
+          "This is unpublished research with publicly accessible artifacts, not an accepted conference paper."
         ],
         "product_evaluation": "Academic research; product evaluation is not applicable."
-      }
+      },
+      "publication_status": "unpublished"
     }
   ]
 }

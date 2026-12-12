@@ -22,7 +22,7 @@ export const agentMarkdown=()=>[
   '## Public research',
   '### '+research.title,
   'Authors: '+research.authors.join(', '),
-  'Venue (as documented by repository): '+research.venue,
+  'Publication status: '+research.publication_status,
   research.summary,
   research.details,
   'Tags: '+research.tags.join(', '),

@@ -7,7 +7,7 @@ const schema={'@context':'https://schema.org','@type':'ScholarlyArticle',name:re
 <article class="shell detail">
 <div class="eyebrow">RESEARCH / {research.category}</div>
 <h1>{research.title}</h1>
-<p class="muted">{research.authors.join(' · ')} — {research.venue}</p>
+<p class="muted">{research.authors.join(' · ')} — {research.publication_status}</p>
 <p class="lead">{research.summary}</p>
 <div class="tags">{research.tags.map(t=><span>{t}</span>)}</div>
 <section><h2>Study &amp; contribution</h2><p>{research.details}</p></section>
