@@ -270,7 +270,7 @@
       "slug": "rag-blocker-jamming",
       "repository": "https://github.com/H-Shen/rag-blocker-jamming",
       "repository_access": "public",
-      "source_revision": "2a3c68223c6292877f4a42082acc7733fea85138",
+      "source_revision": "260d817ba54dbfb81306b8f6d715bee0c3c33cd8",
       "independent_verification": "not_recorded",
       "verification_status": "public_reproduction_available",
       "claims": [
@@ -279,28 +279,33 @@
           "statement": "The public repository documents an empirical study of retrieval robustness and lexical mitigation across two BEIR corpora.",
           "evidence": [
             {
+              "kind": "unpublished-manuscript",
+              "url": "https://github.com/H-Shen/rag-blocker-jamming/blob/260d817ba54dbfb81306b8f6d715bee0c3c33cd8/paper/manuscript.pdf",
+              "access": "public"
+            },
+            {
               "kind": "research-description",
-              "url": "https://github.com/H-Shen/rag-blocker-jamming/blob/2a3c68223c6292877f4a42082acc7733fea85138/README.md",
+              "url": "https://github.com/H-Shen/rag-blocker-jamming/blob/260d817ba54dbfb81306b8f6d715bee0c3c33cd8/README.md",
               "access": "public"
             },
             {
               "kind": "reported-results",
-              "url": "https://github.com/H-Shen/rag-blocker-jamming/blob/2a3c68223c6292877f4a42082acc7733fea85138/outputs/final_mitigation_scifact_bm25.csv",
+              "url": "https://github.com/H-Shen/rag-blocker-jamming/blob/260d817ba54dbfb81306b8f6d715bee0c3c33cd8/outputs/final_mitigation_scifact_bm25.csv",
               "access": "public"
             },
             {
               "kind": "transfer-results",
-              "url": "https://github.com/H-Shen/rag-blocker-jamming/blob/2a3c68223c6292877f4a42082acc7733fea85138/outputs/final_mitigation_nfcorpus_bm25.csv",
+              "url": "https://github.com/H-Shen/rag-blocker-jamming/blob/260d817ba54dbfb81306b8f6d715bee0c3c33cd8/outputs/final_mitigation_nfcorpus_bm25.csv",
               "access": "public"
             },
             {
               "kind": "dense-retrieval-results",
-              "url": "https://github.com/H-Shen/rag-blocker-jamming/blob/2a3c68223c6292877f4a42082acc7733fea85138/outputs/final_mitigation_scifact_dense.csv",
+              "url": "https://github.com/H-Shen/rag-blocker-jamming/blob/260d817ba54dbfb81306b8f6d715bee0c3c33cd8/outputs/final_mitigation_scifact_dense.csv",
               "access": "public"
             },
             {
               "kind": "uncertainty-analysis",
-              "url": "https://github.com/H-Shen/rag-blocker-jamming/blob/2a3c68223c6292877f4a42082acc7733fea85138/outputs/final_uncertainty_scifact_bm25.csv",
+              "url": "https://github.com/H-Shen/rag-blocker-jamming/blob/260d817ba54dbfb81306b8f6d715bee0c3c33cd8/outputs/final_uncertainty_scifact_bm25.csv",
               "access": "public"
             }
           ]
@@ -308,7 +313,7 @@
       ],
       "verification": {
         "instructions": [
-          "Inspect the public repository at the recorded revision and review its study scope and environment description.",
+          "Inspect the unpublished manuscript and public repository at the recorded revision; review the study scope and environment description.",
           "Review the recorded results, cross-corpus comparisons and uncertainty analysis against the documented claims and evaluation conditions.",
           "Record any discrepancies and distinguish inspection of reported results from independent reproduction."
         ],
@@ -316,7 +321,8 @@
         "limitations": [
           "The chosen mitigation operating point is corpus-dependent, not a universal optimum.",
           "Reported results do not establish general real-world effectiveness.",
-          "This is unpublished research with publicly accessible artifacts, not an accepted conference paper."
+          "This is unpublished research with publicly accessible artifacts, not an accepted conference paper.",
+          "The manuscript was transferred unchanged from the archived research report; no independent reproduction is recorded."
         ],
         "product_evaluation": "Academic research; product evaluation is not applicable."
       },

@@ -11,6 +11,6 @@ const schema={'@context':'https://schema.org','@type':'ScholarlyArticle',name:re
 <p class="lead">{research.summary}</p>
 <div class="tags">{research.tags.map(t=><span>{t}</span>)}</div>
 <section><h2>Study &amp; contribution</h2><p>{research.details}</p></section>
-<section class="evidence-section"><h2>Evidence &amp; verification</h2><p>The public repository includes recorded experimental results and evaluation documentation. Independent verification is not recorded.</p><div class="actions"><a class="primary" href={research.source}>Code &amp; artifacts ↗</a><a class="secondary" href={'/verification/'+research.slug+'.md'}>Verification guide ↗</a><a class="secondary" href="/evidence.json">Evidence index ↗</a></div></section>
+<section class="evidence-section"><h2>Evidence &amp; verification</h2><p>The public repository includes recorded experimental results and evaluation documentation. Independent verification is not recorded.</p><div class="actions"><a class="primary" href={research.manuscript}>Read manuscript ↗</a><a class="secondary" href={research.source}>Code &amp; artifacts ↗</a><a class="secondary" href={'/verification/'+research.slug+'.md'}>Verification guide ↗</a><a class="secondary" href="/evidence.json">Evidence index ↗</a></div></section>
 </article>
 </Base>

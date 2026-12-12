@@ -21,6 +21,7 @@ export const agentMarkdown=()=>[
   'The index records claim-level evidence links, source revisions, access restrictions, verification steps and limitations. It does not claim independent verification.',
   '## Public research',
   '### '+research.title,
+  'Descriptive subtitle (website): '+research.subtitle,
   'Authors: '+research.authors.join(', '),
   'Publication status: '+research.publication_status,
   research.summary,
@@ -28,6 +29,7 @@ export const agentMarkdown=()=>[
   'Tags: '+research.tags.join(', '),
   'Research page: '+site.site+'/research/',
   'Source: '+research.source,
+  'Unpublished manuscript (PDF): '+research.manuscript,
   'Verification guide: '+site.site+'/verification/'+research.slug+'.md',
   '## Selected engineering projects',
   ...site.projects.flatMap(p=>[

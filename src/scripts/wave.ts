@@ -51,7 +51,7 @@ if(canvas&&button){
  if(gl.getProgramParameter(p,gl.LINK_STATUS)){
  gl.useProgram(p);gl.bindVertexArray(gl.createVertexArray());const res=gl.getUniformLocation(p,'resolution'),t=gl.getUniformLocation(p,'time');
  let paused=reduced.matches,visible=true,raf=0,elapsed=0,last=0;
- const sync=()=>{button.textContent=paused?'Play motion':'Pause motion';button.setAttribute('aria-pressed',String(paused));};
+ const sync=()=>{button.setAttribute('aria-pressed',String(paused));};
  const draw=()=>{const scale=Math.min(devicePixelRatio||1,1.5);const w=Math.max(1,Math.round(canvas.clientWidth*scale)),h=Math.max(1,Math.round(canvas.clientHeight*scale));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);gl.uniform2f(res,w,h);gl.uniform1f(t,elapsed);gl.drawArrays(gl.TRIANGLES,0,3);};
  const stop=()=>{cancelAnimationFrame(raf);raf=0;last=0;};
  const tick=(now:number)=>{raf=0;if(paused||!visible||document.hidden){last=0;return;}if(last)elapsed+=Math.min((now-last)/1000,.05);last=now;draw();raf=requestAnimationFrame(tick);};

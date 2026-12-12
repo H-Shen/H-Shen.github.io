@@ -15,7 +15,15 @@ const research=JSON.parse(await readFile(new URL('../src/data/research.json',imp
 assert.deepEqual(evidence.research.map(e=>e.slug),[research.slug]);
 assert.ok(!data.projects.some(p=>p.slug===research.slug));
 const researchPage=await read('research/index.html');
-assert.equal(research.title,research.name+': '+research.subtitle);
+assert.equal(research.title,research.name);
+assert.ok(research.manuscript.endsWith('/paper/manuscript.pdf'));
+assert.equal(evidence.research[0].source_revision,research.source_revision);
+assert.ok(evidence.research[0].claims.some(c=>c.evidence.some(e=>e.url===research.manuscript)));
+for(const content of [index,researchPage,llms]) assert.ok(content.includes(research.manuscript));
+const hero=index.match(/<section class="hero">[\s\S]*?<\/section>/)?.[0];
+assert.ok(hero&&!hero.includes('id="motion"'));
+assert.ok(index.includes('Reduce motion'));
+assert.ok(!index.includes('Pause motion'));
 assert.ok(llms.includes(research.title));
 for(const value of [research.name,research.subtitle,research.source,...research.authors,research.publication_status]) {assert.ok(index.includes(value),value);assert.ok(researchPage.includes(value),value);assert.ok(llms.includes(value),value);}
 for(const html of [index,researchPage]) {assert.ok(html.includes('class="research-main-title"'));assert.ok(html.includes('class="research-subtitle"'));}

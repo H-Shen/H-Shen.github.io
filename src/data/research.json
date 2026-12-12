@@ -1,7 +1,7 @@
 {
   "slug": "rag-blocker-jamming",
   "name": "Jamming Retrieval-Augmented Generation with Blocker Documents",
-  "title": "Jamming Retrieval-Augmented Generation with Blocker Documents: A Heuristic Attack Family with Lightweight Lexical Mitigation",
+  "title": "Jamming Retrieval-Augmented Generation with Blocker Documents",
   "authors": [
     "Haohu Shen",
     "Sajal Saha",
@@ -17,7 +17,8 @@
     "Information Retrieval",
     "Empirical Evaluation"
   ],
-  "source_revision": "2a3c68223c6292877f4a42082acc7733fea85138",
+  "source_revision": "260d817ba54dbfb81306b8f6d715bee0c3c33cd8",
   "publication_status": "Unpublished research",
-  "subtitle": "A Heuristic Attack Family with Lightweight Lexical Mitigation"
+  "subtitle": "A Heuristic Attack Family with Lightweight Lexical Mitigation",
+  "manuscript": "https://github.com/H-Shen/rag-blocker-jamming/blob/260d817ba54dbfb81306b8f6d715bee0c3c33cd8/paper/manuscript.pdf"
 }
