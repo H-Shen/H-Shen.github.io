@@ -1,4 +1,16 @@
 ---
-import Base from '../layouts/Base.astro';import site from '../data/site.json';
+import Base from '../layouts/Base.astro';
+import research from '../data/research.json';
+const schema={'@context':'https://schema.org','@type':'ScholarlyArticle',name:research.title,author:research.authors.map(name=>({'@type':'Person',name})),description:research.summary,url:'https://h-shen.github.io/research/',isBasedOn:research.source};
 ---
-<Base title="Research — Haohu Shen"><article class="shell detail"><div class="eyebrow">RESEARCH / INTERESTS</div><h1>Research directions.</h1><p class="lead">Technical interests and public reproducibility projects.</p><ul>{site.interests.map(t=><li>{t}</li>)}</ul><h2>Reproducibility work</h2>{site.projects.filter(p=>p.reference).map(p=><section><h3><a href={'/work/'+p.slug+'/'}>{p.name} ↗</a></h3><p>{p.summary}</p><a href={p.reference}>Original paper ↗</a></section>)}</article></Base>
+<Base title="Research — Haohu Shen" description={research.summary} schema={schema}>
+<article class="shell detail">
+<div class="eyebrow">RESEARCH / {research.category}</div>
+<h1>{research.title}</h1>
+<p class="muted">{research.authors.join(' · ')} — {research.venue}</p>
+<p class="lead">{research.summary}</p>
+<div class="tags">{research.tags.map(t=><span>{t}</span>)}</div>
+<section><h2>Study &amp; contribution</h2><p>{research.details}</p></section>
+<section class="evidence-section"><h2>Evidence &amp; verification</h2><p>The public repository includes recorded experimental results and evaluation documentation. Independent verification is not recorded.</p><div class="actions"><a class="primary" href={research.source}>Code &amp; artifacts ↗</a><a class="secondary" href={'/verification/'+research.slug+'.md'}>Verification guide ↗</a><a class="secondary" href="/evidence.json">Evidence index ↗</a></div></section>
+</article>
+</Base>

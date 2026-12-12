@@ -128,7 +128,7 @@
       "source": "https://github.com/H-Shen/vmatool",
       "access": "private",
       "tags": [
-        "C++",
+        "C++26",
         "Linux",
         "eBPF",
         "Observability",

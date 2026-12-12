@@ -11,6 +11,17 @@ for(const slug of slots) assert.ok(data.projects.some(p=>p.slug===slug),'Unknown
 const llms=await read('llms.txt');
 const sitemap=await read('sitemap.xml');
 const evidence=JSON.parse(await read('evidence.json'));
+const research=JSON.parse(await readFile(new URL('../src/data/research.json',import.meta.url),'utf8'));
+assert.deepEqual(evidence.research.map(e=>e.slug),[research.slug]);
+assert.ok(!data.projects.some(p=>p.slug===research.slug));
+const researchPage=await read('research/index.html');
+for(const value of [research.title,research.source,...research.authors,research.venue]) {assert.ok(index.includes(value),value);assert.ok(researchPage.includes(value),value);assert.ok(llms.includes(value),value);}
+assert.ok(!researchPage.includes('Reproducibility work'));
+const researchGuide=await read('verification/'+research.slug+'.md');
+assert.ok(researchGuide.includes(research.source_revision));
+assert.ok(llms.includes(data.site+'/verification/'+research.slug+'.md'));
+for(const c of evidence.research[0].claims) for(const a of c.evidence) assert.ok(researchGuide.includes(a.url));
+assert.ok(data.projects.find(p=>p.slug==='vmatool').tags.includes('C++26'));
 assert.equal(evidence.schema_version,1);
 assert.deepEqual(evidence.projects.map(e=>e.slug),slots);
 assert.ok(llms.includes(data.site+'/evidence.json'));

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "scope": "Featured project claims, not a complete resume or independent audit.",
+  "scope": "Featured engineering projects and public research claims, not a complete resume or independent audit.",
   "as_of": "2026-12-12",
   "verification_policy": "Evidence links identify documented source revisions. Access restrictions, owner-reported results and independently reproduced results are distinct. Website CI checks index consistency, not the projects themselves. Inspect source and commands before executing in a disposable environment.",
   "projects": [
@@ -262,6 +262,63 @@
           "This is a reproduction of a known upstream issue, not an independent discovery or fix."
         ],
         "product_evaluation": "No third-party product evaluation is asserted by this index."
+      }
+    }
+  ],
+  "research": [
+    {
+      "slug": "rag-blocker-jamming",
+      "repository": "https://github.com/H-Shen/rag-blocker-jamming",
+      "repository_access": "public",
+      "source_revision": "2a3c68223c6292877f4a42082acc7733fea85138",
+      "independent_verification": "not_recorded",
+      "verification_status": "public_reproduction_available",
+      "claims": [
+        {
+          "id": "rag-empirical-study",
+          "statement": "The public repository documents an empirical study of retrieval robustness and lexical mitigation across two BEIR corpora.",
+          "evidence": [
+            {
+              "kind": "research-description",
+              "url": "https://github.com/H-Shen/rag-blocker-jamming/blob/2a3c68223c6292877f4a42082acc7733fea85138/README.md",
+              "access": "public"
+            },
+            {
+              "kind": "reported-results",
+              "url": "https://github.com/H-Shen/rag-blocker-jamming/blob/2a3c68223c6292877f4a42082acc7733fea85138/outputs/final_mitigation_scifact_bm25.csv",
+              "access": "public"
+            },
+            {
+              "kind": "transfer-results",
+              "url": "https://github.com/H-Shen/rag-blocker-jamming/blob/2a3c68223c6292877f4a42082acc7733fea85138/outputs/final_mitigation_nfcorpus_bm25.csv",
+              "access": "public"
+            },
+            {
+              "kind": "dense-retrieval-results",
+              "url": "https://github.com/H-Shen/rag-blocker-jamming/blob/2a3c68223c6292877f4a42082acc7733fea85138/outputs/final_mitigation_scifact_dense.csv",
+              "access": "public"
+            },
+            {
+              "kind": "uncertainty-analysis",
+              "url": "https://github.com/H-Shen/rag-blocker-jamming/blob/2a3c68223c6292877f4a42082acc7733fea85138/outputs/final_uncertainty_scifact_bm25.csv",
+              "access": "public"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "instructions": [
+          "Inspect the public repository at the recorded revision and review its study scope and environment description.",
+          "Review the recorded results, cross-corpus comparisons and uncertainty analysis against the documented claims and evaluation conditions.",
+          "Record any discrepancies and distinguish inspection of reported results from independent reproduction."
+        ],
+        "expected_result": "The recorded tables support a scoped empirical evaluation of retrieval robustness and mitigation trade-offs; independent reproduction is not recorded here.",
+        "limitations": [
+          "The chosen mitigation operating point is corpus-dependent, not a universal optimum.",
+          "Reported results do not establish general real-world effectiveness.",
+          "Venue and authorship are as stated in the repository; proceedings publication has not been independently verified."
+        ],
+        "product_evaluation": "Academic research; product evaluation is not applicable."
       }
     }
   ]
