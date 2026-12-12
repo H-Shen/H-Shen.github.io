@@ -32,7 +32,7 @@ The public research is an unpublished manuscript, not an accepted conference pub
 | `src/pages/verification/[slug].md.ts` | Generated verification guides |
 | `src/pages/index.astro`, `src/pages/research.astro`, `src/pages/work/[slug].astro` | Human-facing portfolio and detail pages |
 | `src/layouts/Base.astro`, `src/styles/global.css` | Shared layout and visual language |
-| `src/scripts/wave.ts`, `public/art/` | WebGL hero and local project illustrations |
+| `src/scripts/wave.ts`, `public/art/` | WebGL / Canvas 2D hero and local project illustrations |
 | `scripts/verify.mjs` | Build-output consistency checks |
 | `.github/workflows/pages.yml` | GitHub Actions build and Pages deployment |
 
@@ -43,7 +43,7 @@ The legacy `/llms-full.txt`, `/agents/`, `/api/v1/` and `/markdown/` routes rema
 - Make the smallest change that satisfies the owner's request. Do not redesign unrelated sections, remove archived project pages, reorder featured projects, or change repository visibility without explicit authorization.
 - Edit canonical JSON data rather than duplicating facts in templates. Keep project access labels, evidence revisions and links consistent with the actual repositories. Update related evidence and generated outputs together when claims change.
 - Preserve the current Aleo-inspired visual hierarchy, self-hosted Manrope font, dark/light section contrast, softly blurred discrete-dot wave, and distinct project artwork. Illustrations are not measured benchmark data.
-- The hero wave runs continuously while visible under normal motion preferences, with no automatic timeout and no manual Pause/Reduce motion button. Respect system reduced-motion preferences, offscreen/background suspension and the non-WebGL fallback.
+- The hero wave runs continuously while visible under normal motion preferences, with no automatic timeout and no manual Pause/Reduce motion button. Respect system reduced-motion preferences, offscreen/background suspension and the dynamic Canvas 2D fallback. Touch and narrow-screen browsers use the lightweight 2D renderer; desktop uses WebGL when available. Do not intentionally fall back to a static image unless neither renderer can initialize.
 - Keep the site static: no runtime server, database, analytics or remote MCP service is required. Avoid unnecessary dependencies or public endpoints. Never commit secrets or unpublished private artifacts.
 - The current homepage contains four featured engineering projects; research is a separate section. Keep complete formal research titles in metadata and visually distinguish descriptive subtitles.
 - Inspect source repositories before changing factual claims. Do not claim independent verification unless it was performed and documented. Report unresolved inconsistencies rather than inventing missing evidence.

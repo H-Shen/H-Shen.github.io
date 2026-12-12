@@ -183,3 +183,10 @@ nav{gap:12px;font-size:.75rem}
 .research-feature .research-subtitle{font-size:clamp(.95rem,1.45vw,1.15rem)}
 .detail .research-title .research-subtitle{font-size:clamp(1.2rem,2.2vw,1.65rem)}
 
+
+/* Canvas 2D already renders soft points. Avoid stacking a GPU canvas, CSS blur,
+   and mask on touch browsers; fade with an ordinary composited overlay. */
+.hero-art[data-renderer="canvas2d"]{mask-image:none;z-index:0;pointer-events:none}
+.hero-art[data-renderer="canvas2d"] canvas{filter:none}
+.hero-art[data-renderer="canvas2d"] .art-grid{background:linear-gradient(0deg,#0c0c0d 0%,transparent 42%),linear-gradient(90deg,#0c0c0d45,transparent 85%)}
+.hero-content{z-index:1}
