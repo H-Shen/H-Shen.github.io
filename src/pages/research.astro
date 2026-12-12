@@ -6,7 +6,7 @@ const schema={'@context':'https://schema.org','@type':'ScholarlyArticle',name:re
 <Base title="Research — Haohu Shen" description={research.summary} schema={schema}>
 <article class="shell detail">
 <div class="eyebrow">RESEARCH / {research.category}</div>
-<h1>{research.title}</h1>
+<h1 class="research-title"><span class="research-main-title">{research.name}:</span>{' '}<span class="research-subtitle">{research.subtitle}</span></h1>
 <p class="muted">{research.authors.join(' · ')} — {research.publication_status}</p>
 <p class="lead">{research.summary}</p>
 <div class="tags">{research.tags.map(t=><span>{t}</span>)}</div>

@@ -15,7 +15,10 @@ const research=JSON.parse(await readFile(new URL('../src/data/research.json',imp
 assert.deepEqual(evidence.research.map(e=>e.slug),[research.slug]);
 assert.ok(!data.projects.some(p=>p.slug===research.slug));
 const researchPage=await read('research/index.html');
-for(const value of [research.title,research.source,...research.authors,research.publication_status]) {assert.ok(index.includes(value),value);assert.ok(researchPage.includes(value),value);assert.ok(llms.includes(value),value);}
+assert.equal(research.title,research.name+': '+research.subtitle);
+assert.ok(llms.includes(research.title));
+for(const value of [research.name,research.subtitle,research.source,...research.authors,research.publication_status]) {assert.ok(index.includes(value),value);assert.ok(researchPage.includes(value),value);assert.ok(llms.includes(value),value);}
+for(const html of [index,researchPage]) {assert.ok(html.includes('class="research-main-title"'));assert.ok(html.includes('class="research-subtitle"'));}
 assert.ok(!researchPage.includes('Reproducibility work'));
 assert.equal(evidence.research[0].publication_status,'unpublished');
 for(const content of [index,researchPage,llms,JSON.stringify(evidence)]) assert.ok(!content.includes('PST 2026'),'Do not present unpublished research as a conference publication');
