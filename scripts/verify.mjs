@@ -22,7 +22,8 @@ assert.ok(evidence.research[0].claims.some(c=>c.evidence.some(e=>e.url===researc
 for(const content of [index,researchPage,llms]) assert.ok(content.includes(research.manuscript));
 const hero=index.match(/<section class="hero">[\s\S]*?<\/section>/)?.[0];
 assert.ok(hero&&!hero.includes('id="motion"'));
-assert.ok(index.includes('Reduce motion'));
+assert.ok(!index.includes('Reduce motion'));
+assert.ok(!index.includes('id="motion"'));
 assert.ok(!index.includes('Pause motion'));
 assert.ok(llms.includes(research.title));
 for(const value of [research.name,research.subtitle,research.source,...research.authors,research.publication_status]) {assert.ok(index.includes(value),value);assert.ok(researchPage.includes(value),value);assert.ok(llms.includes(value),value);}

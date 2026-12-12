@@ -38,7 +38,6 @@ h1 em{font-style:normal;color:#f3f1ed}
 .primary:hover{background:#ffffff}
 .secondary{font-size:.9rem;color:#d2cfca;display:inline-block}
 .hero-meta{display:flex;justify-content:space-between;gap:12px;padding-top:85px}
-.motion[hidden]{display:none}
 .section{padding-block:75px;border-bottom:1px solid var(--line)}
 .section-label{display:flex;justify-content:space-between;margin-bottom:24px;gap:12px}
 .muted{color:var(--muted)}
@@ -184,7 +183,3 @@ nav{gap:12px;font-size:.75rem}
 .research-feature .research-subtitle{font-size:clamp(.95rem,1.45vw,1.15rem)}
 .detail .research-title .research-subtitle{font-size:clamp(1.2rem,2.2vw,1.65rem)}
 
-/* Optional motion control lives in the footer, not over the hero. */
-.footer .motion{appearance:none;border:0;background:none;color:inherit;font:inherit;padding:0;cursor:pointer;align-self:center;text-decoration:underline;text-underline-offset:3px}
-.footer .motion[aria-pressed="true"]{color:var(--ink)}
-.footer .motion:focus-visible{outline:2px solid currentColor;outline-offset:4px}

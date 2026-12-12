@@ -1,7 +1,6 @@
 const canvas=document.querySelector<HTMLCanvasElement>('#wave');
-const button=document.querySelector<HTMLButtonElement>('#motion');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-if(canvas&&button){
+if(canvas){
  const gl=canvas.getContext('webgl2',{alpha:true,premultipliedAlpha:false,antialias:false,powerPreference:'low-power'});
  if(gl){
  const vs='#version 300 es\nvoid main(){vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));gl_Position=vec4(p*2.0-1.0,0.0,1.0);}';
@@ -51,17 +50,15 @@ if(canvas&&button){
  if(gl.getProgramParameter(p,gl.LINK_STATUS)){
  gl.useProgram(p);gl.bindVertexArray(gl.createVertexArray());const res=gl.getUniformLocation(p,'resolution'),t=gl.getUniformLocation(p,'time');
  let paused=reduced.matches,visible=true,raf=0,elapsed=0,last=0;
- const sync=()=>{button.setAttribute('aria-pressed',String(paused));};
  const draw=()=>{const scale=Math.min(devicePixelRatio||1,1.5);const w=Math.max(1,Math.round(canvas.clientWidth*scale)),h=Math.max(1,Math.round(canvas.clientHeight*scale));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}gl.viewport(0,0,w,h);gl.uniform2f(res,w,h);gl.uniform1f(t,elapsed);gl.drawArrays(gl.TRIANGLES,0,3);};
  const stop=()=>{cancelAnimationFrame(raf);raf=0;last=0;};
  const tick=(now:number)=>{raf=0;if(paused||!visible||document.hidden){last=0;return;}if(last)elapsed+=Math.min((now-last)/1000,.05);last=now;draw();raf=requestAnimationFrame(tick);};
  const start=()=>{if(!raf&&!paused&&visible&&!document.hidden)raf=requestAnimationFrame(tick);};
- button.hidden=false;sync();draw();canvas.parentElement?.classList.add('is-rendered');start();
- button.addEventListener('click',()=>{paused=!paused;sync();if(paused)stop();else start();});
- reduced.addEventListener('change',()=>{paused=reduced.matches;sync();if(paused)stop();else start();});
+ draw();canvas.parentElement?.classList.add('is-rendered');start();
+ reduced.addEventListener('change',()=>{paused=reduced.matches;if(paused)stop();else start();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
  new ResizeObserver(draw).observe(canvas);new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)start();else stop();}).observe(canvas);
- canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();stop();button.hidden=true;canvas.style.visibility='hidden';canvas.parentElement?.classList.remove('is-rendered');});
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();stop();canvas.style.visibility='hidden';canvas.parentElement?.classList.remove('is-rendered');});
  } }
  }
 }
