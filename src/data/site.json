@@ -86,6 +86,38 @@
         "Reproducibility"
       ],
       "visual": "grid"
+    },
+    {
+      "slug": "libexacttopk",
+      "name": "libexacttopk",
+      "category": "Systems / Ranking infrastructure",
+      "summary": "An embeddable C and C++ library for maintaining exact top-k rankings as scores and entries change.",
+      "details": "Designed as a standalone software library for applications that need up-to-date, exact rankings without approximate answers. Supports insertion, score updates, deletion and ordered top-k snapshots with deterministic tie-breaking. A C interface and a header-only C++23 interface provide integration options; three selectable backends accommodate different read and update workloads. The current documented build and test platform is Linux x86-64.",
+      "source": "https://github.com/H-Shen/libexacttopk",
+      "access": "private",
+      "tags": [
+        "C",
+        "C++23",
+        "Exact Top-k",
+        "Xmake"
+      ],
+      "visual": "stream"
+    },
+    {
+      "slug": "cutile-exact-topk",
+      "name": "cuTile-exact-topk",
+      "category": "Accelerated computing / GPU infrastructure",
+      "summary": "A CUDA Tile-powered library for exact top-k selection and continuously updated rankings in GPU memory.",
+      "details": "A standalone GPU library for applications that need exact ranking over batched score updates or device-resident key and score arrays. Provides GPU-resident selection, a dynamic index and CUDA stream-aware interfaces. The CUDA Tile implementation is checked against CUB in the project's validation and benchmark suite. The current documented target is Linux x86-64 with CUDA 13.4 or later and compute capability 8.9. Distributed as a static library with CMake and pkg-config integration.",
+      "source": "https://github.com/H-Shen/cuTile-exact-topk",
+      "access": "private",
+      "tags": [
+        "C++23",
+        "CUDA Tile",
+        "GPU Computing",
+        "Exact Top-k"
+      ],
+      "visual": "tiles"
     }
   ]
 }

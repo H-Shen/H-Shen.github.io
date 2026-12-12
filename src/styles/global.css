@@ -167,3 +167,5 @@ nav{gap:12px;font-size:.75rem}
   .surface-light .section,.surface-dark .section{padding-block:64px}
   .surface-light .project-body{padding:23px}
 }
+
+.project-art.tiles{--art-accent:#91c3b2;--art-muted:#52776b;--art-ground:#253630}

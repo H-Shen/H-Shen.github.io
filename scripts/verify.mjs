@@ -21,6 +21,11 @@ for(const p of data.projects){
   assert.ok((await read('markdown/'+p.slug+'.md')).includes(p.source));
   const page=await read('work/'+p.slug+'/index.html');
   assert.ok(page.includes(p.source));
+  if(p.access==='private'){
+    assert.ok(page.includes('Repository (private)'));
+    assert.ok(llms.includes('Repository access: private (not publicly accessible).'));
+    assert.ok((await read('markdown/'+p.slug+'.md')).includes('Repository access: private (not publicly accessible).'));
+  }
   if(p.upstream){
     assert.ok(page.includes(p.upstream));
     assert.ok((await read('markdown/'+p.slug+'.md')).includes(p.upstream));

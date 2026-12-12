@@ -1,5 +1,5 @@
 import site from '../data/site.json';
-export const projectMarkdown=(p:(typeof site.projects)[number])=>['# '+p.name,p.category,p.summary,p.details,'Tags: '+p.tags.join(', '),'Source: '+p.source,p.reference?'Reference: '+p.reference:'',p.upstream?'Upstream issue: '+p.upstream:''].filter(Boolean).join('\n\n')+'\n';
+export const projectMarkdown=(p:(typeof site.projects)[number])=>['# '+p.name,p.category,p.summary,p.details,'Tags: '+p.tags.join(', '),'Source: '+p.source,p.access==='private'?'Repository access: private (not publicly accessible).':'',p.reference?'Reference: '+p.reference:'',p.upstream?'Upstream issue: '+p.upstream:''].filter(Boolean).join('\n\n')+'\n';
 export const profileMarkdown=()=>['# '+site.name,site.description,'## Technical interests',...site.interests.map(x=>'- '+x),'## Collaboration',site.collaboration,'GitHub: '+site.github].join('\n\n')+'\n';
 
 /** Complete public website context, without requiring additional requests. */
@@ -13,7 +13,7 @@ export const agentMarkdown=()=>[
   site.headline,
   '## Research interests',
   ...site.interests.map(x=>'- '+x),
-  'Research interests are not claims of completed research. The projects below are selected public work, not an exhaustive repository inventory.',
+  'Research interests are not claims of completed research. The projects below are selected work, not an exhaustive repository inventory. Some repositories are currently private.',
   '## Selected projects',
   ...site.projects.flatMap(p=>[
     '### '+p.name,
@@ -23,6 +23,7 @@ export const agentMarkdown=()=>[
     'Tags: '+p.tags.join(', '),
     'Project page: '+site.site+'/work/'+p.slug+'/',
     'Source: '+p.source,
+    ...(p.access==='private'?['Repository access: private (not publicly accessible).']:[]),
     ...(p.reference?['Original paper: '+p.reference]:[]),
     ...(p.upstream?['Upstream issue: '+p.upstream]:[])
   ]),
