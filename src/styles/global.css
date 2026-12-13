@@ -191,10 +191,4 @@ nav{gap:12px;font-size:.75rem}
 .hero-art[data-renderer="canvas2d"] .art-grid{background:linear-gradient(0deg,#0c0c0d 0%,transparent 42%),linear-gradient(90deg,#0c0c0d45,transparent 85%)}
 .hero-content{z-index:1}
 
-/* Keep the odd final featured card balanced without changing the first four. */
 .project-art.artwork-graph{background:#13212b}
-@media(min-width:651px){
-  .projects>.project:last-child:nth-child(odd){grid-column:1/-1}
-  .projects>.project:last-child:nth-child(odd) .project-link{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .projects>.project:last-child:nth-child(odd) .project-art{height:100%;min-height:190px}
-}

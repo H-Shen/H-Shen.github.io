@@ -23,7 +23,7 @@ The public research is an unpublished manuscript, not an accepted conference pub
 | Path | Responsibility |
 | --- | --- |
 | `src/data/site.json` | Public profile and engineering project descriptions, tags, source links, access status |
-| `src/data/homepage-projects.json` | Ordered five featured project slugs; other projects remain in the catalog |
+| `src/data/homepage-projects.json` | Ordered six featured project slugs; other projects remain in the catalog |
 | `src/data/research.json` | Public research, manuscript link, authors, publication status |
 | `src/data/evidence.json` | Claim-level evidence, pinned revisions, access restrictions, verification steps and limitations; engineering and research are separate collections |
 | `src/lib/text.ts` | Agent context and Markdown generation |
@@ -45,7 +45,7 @@ The legacy `/llms-full.txt`, `/agents/`, `/api/v1/` and `/markdown/` routes rema
 - Preserve the current Aleo-inspired visual hierarchy, self-hosted Manrope font, dark/light section contrast, softly blurred discrete-dot wave, and distinct project artwork. Illustrations are not measured benchmark data.
 - The hero wave runs continuously while visible under normal motion preferences, with no automatic timeout and no manual Pause/Reduce motion button. Respect system reduced-motion preferences, offscreen/background suspension and the dynamic Canvas 2D fallback. Touch and narrow-screen browsers use the lightweight 2D renderer; desktop uses WebGL when available. Do not intentionally fall back to a static image unless neither renderer can initialize.
 - Keep the site static: no runtime server, database, analytics or remote MCP service is required. Avoid unnecessary dependencies or public endpoints. Never commit secrets or unpublished private artifacts.
-- The current homepage contains five featured engineering projects; research is a separate section. Keep complete formal research titles in metadata and visually distinguish descriptive subtitles.
+- All featured cards use artwork above the description in a uniform two-column desktop grid and one-column mobile grid. Do not use a horizontal or full-width final card. The current homepage contains six featured engineering projects; research is a separate section. Keep complete formal research titles in metadata and visually distinguish descriptive subtitles.
 - Inspect source repositories before changing factual claims. Do not claim independent verification unless it was performed and documented. Report unresolved inconsistencies rather than inventing missing evidence.
 
 ## Build and validate
@@ -60,6 +60,6 @@ npm test
 
 For local visual inspection, use `npm run dev` or `npm run preview` after building. Generated output is under `dist/`; do not edit it as source.
 
-Tests check the five featured slots, unique artwork, public research status, evidence and verification links, legacy-route compatibility, self-hosted font output and absence of manual motion controls. Extend checks when changing the relevant contract. A passing test suite does not establish browser rendering correctness; inspect responsive layout and motion behavior for visual changes when possible.
+Tests check the six featured slots, unique artwork, public research status, evidence and verification links, legacy-route compatibility, self-hosted font output and absence of manual motion controls. Extend checks when changing the relevant contract. A passing test suite does not establish browser rendering correctness; inspect responsive layout and motion behavior for visual changes when possible.
 
 GitHub Pages deploys through the existing Actions workflow on `main`. Do not change deployment settings, push unrelated changes, or report a successful deployment until confirmed. Report the commit, actual checks run, their outcomes, and any checks not performed.

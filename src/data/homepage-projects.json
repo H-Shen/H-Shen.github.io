@@ -3,5 +3,6 @@
   "cutile-exact-topk",
   "libexacttopk",
   "gcc-warray-bounds-false-positive",
-  "triangle-counting"
+  "triangle-counting",
+  "cpp26-skeleton"
 ]

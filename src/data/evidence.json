@@ -374,6 +374,60 @@
         ],
         "product_evaluation": "Research reproduction and engineering case study; no third-party product evaluation or independent performance reproduction is asserted."
       }
+    },
+    {
+      "slug": "cpp26-skeleton",
+      "repository": "https://github.com/H-Shen/cpp-26-project-skeleton",
+      "repository_access": "public",
+      "source_revision": "2ddd43389f59263613e7d973ae13e18f2dce298b",
+      "independent_verification": "not_recorded",
+      "verification_status": "public_reproduction_available",
+      "claims": [
+        {
+          "id": "cpp26-template",
+          "statement": "The template defines a C++26 named-module project with Xmake Debug/Release profiles, platform-specific diagnostics and a configurable cross-platform CI workflow.",
+          "evidence": [
+            {
+              "kind": "build-configuration",
+              "url": "https://github.com/H-Shen/cpp-26-project-skeleton/blob/2ddd43389f59263613e7d973ae13e18f2dce298b/xmake.lua",
+              "access": "public"
+            },
+            {
+              "kind": "module-interface",
+              "url": "https://github.com/H-Shen/cpp-26-project-skeleton/blob/2ddd43389f59263613e7d973ae13e18f2dce298b/src/cpp26_skeleton.cppm",
+              "access": "public"
+            },
+            {
+              "kind": "module-implementation",
+              "url": "https://github.com/H-Shen/cpp-26-project-skeleton/blob/2ddd43389f59263613e7d973ae13e18f2dce298b/src/cpp26_skeleton.cpp",
+              "access": "public"
+            },
+            {
+              "kind": "workflow",
+              "url": "https://github.com/H-Shen/cpp-26-project-skeleton/blob/2ddd43389f59263613e7d973ae13e18f2dce298b/.github/workflows/ci.yml",
+              "access": "public"
+            },
+            {
+              "kind": "documentation",
+              "url": "https://github.com/H-Shen/cpp-26-project-skeleton/blob/2ddd43389f59263613e7d973ae13e18f2dce298b/README.md",
+              "access": "public"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "instructions": [
+          "Check out the recorded public revision and review README.md and xmake.lua.",
+          "Select the documented compiler and Xmake version for the target platform.",
+          "Follow the documented Debug and Release build and xmake test commands in an isolated environment."
+        ],
+        "expected_result": "The template builds and its smoke test passes on the selected supported toolchain; Debug includes the documented diagnostic checks where supported.",
+        "limitations": [
+          "This is a starter template, not a production application or performance benchmark.",
+          "The full CI matrix is opt-in; this entry describes the configuration, not an independently verified successful run on every platform."
+        ],
+        "product_evaluation": "No third-party product evaluation is asserted."
+      }
     }
   ],
   "research": [

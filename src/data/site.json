@@ -63,17 +63,18 @@
     },
     {
       "slug": "cpp26-skeleton",
-      "name": "C++26 Project Skeleton",
+      "name": "C++26 — Cross-Platform Project Template",
       "category": "Tooling / Modern C++",
-      "summary": "A minimal cross-platform project template centered on named modules and Xmake.",
-      "details": "Documents reference toolchains on Linux, macOS and Windows, and uses named modules as the project interface boundary.",
+      "summary": "A minimal C++26 project template using named modules and Xmake, with Debug and Release profiles and a documented cross-platform CI matrix.",
+      "details": "Defines a named-module interface, implementation unit and importer. Uses ordinary standard-library headers, not import std. Xmake configures warnings as errors, optimized release builds and platform-specific debug hardening and sanitizers. The documented CI matrix targets Linux GCC 16, macOS LLVM 22 and Windows MSVC; the full matrix is opt-in.",
       "source": "https://github.com/H-Shen/cpp-26-project-skeleton",
       "tags": [
         "C++26",
         "Xmake",
         "Modules"
       ],
-      "visual": "modules"
+      "visual": "modules",
+      "access": "public"
     },
     {
       "slug": "gcc-warray-bounds-false-positive",

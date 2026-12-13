@@ -5,7 +5,10 @@ const data=JSON.parse(await readFile(new URL('../src/data/site.json',import.meta
 const index=await read('index.html');
 const slots=JSON.parse(await readFile(new URL('../src/data/homepage-projects.json',import.meta.url),'utf8'));
 const cards=[...index.matchAll(/<a class="project-link" href="\/work\/([^"/]+)\/"/g)].map(match=>match[1]);
-assert.equal(slots.length,5,'Homepage must retain five project slots');
+assert.equal(slots.length,6,'Homepage must retain six project slots');
+assert.equal(slots.length%2,0,'Featured grid must have complete desktop rows');
+const styles=await readFile(new URL('../src/styles/global.css',import.meta.url),'utf8');
+assert.ok(!styles.includes('.project:last-child:nth-child(odd)'),'Do not introduce a special horizontal final card');
 assert.equal(new Set(slots).size,slots.length);
 assert.ok(slots.includes('triangle-counting'));
 assert.ok(slots.includes('gcc-warray-bounds-false-positive'));
