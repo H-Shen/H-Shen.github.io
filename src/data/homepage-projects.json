@@ -2,5 +2,6 @@
   "vmatool",
   "cutile-exact-topk",
   "libexacttopk",
-  "gcc-warray-bounds-false-positive"
+  "gcc-warray-bounds-false-positive",
+  "triangle-counting"
 ]

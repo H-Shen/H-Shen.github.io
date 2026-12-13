@@ -263,6 +263,117 @@
         ],
         "product_evaluation": "No third-party product evaluation is asserted by this index."
       }
+    },
+    {
+      "slug": "triangle-counting",
+      "repository": "https://github.com/H-Shen/cetc-cpp-reproduce",
+      "repository_access": "public",
+      "source_revision": "26d1976e353e90480a0767a6b68f24f1827c41bc",
+      "independent_verification": "not_recorded",
+      "verification_status": "public_reproduction_available",
+      "claims": [
+        {
+          "id": "cetc-migration",
+          "statement": "The C++26 module-first reproduction registers 35 triangle-counting algorithms and variants, including 11 parallel variants migrated from OpenMP to P2300-style senders via stdexec.",
+          "evidence": [
+            {
+              "kind": "build-manifest",
+              "url": "https://github.com/H-Shen/cetc-cpp-reproduce/blob/26d1976e353e90480a0767a6b68f24f1827c41bc/mcpp.toml",
+              "access": "public"
+            },
+            {
+              "kind": "algorithm-registry",
+              "url": "https://github.com/H-Shen/cetc-cpp-reproduce/blob/26d1976e353e90480a0767a6b68f24f1827c41bc/src/cetc.registry.cppm",
+              "access": "public"
+            },
+            {
+              "kind": "parallel-implementation",
+              "url": "https://github.com/H-Shen/cetc-cpp-reproduce/blob/26d1976e353e90480a0767a6b68f24f1827c41bc/src/cetc.parallel.cpp",
+              "access": "public"
+            },
+            {
+              "kind": "kernel-implementation",
+              "url": "https://github.com/H-Shen/cetc-cpp-reproduce/blob/26d1976e353e90480a0767a6b68f24f1827c41bc/src/cetc.kernels.cpp",
+              "access": "public"
+            },
+            {
+              "kind": "engineering-decisions",
+              "url": "https://github.com/H-Shen/cetc-cpp-reproduce/blob/26d1976e353e90480a0767a6b68f24f1827c41bc/docs/DECISIONS.md",
+              "access": "public"
+            }
+          ]
+        },
+        {
+          "id": "cetc-validation",
+          "statement": "The recorded CI run passed both the migrated offline acceptance suite and the historical GCC 15 baseline; the suite includes seeded fuzz, independent bitset reference checks, 39 CLI/input regressions and ASan/UBSan.",
+          "evidence": [
+            {
+              "kind": "fuzz-tests",
+              "url": "https://github.com/H-Shen/cetc-cpp-reproduce/blob/26d1976e353e90480a0767a6b68f24f1827c41bc/tests/fuzz.cpp",
+              "access": "public"
+            },
+            {
+              "kind": "reference-and-benchmark",
+              "url": "https://github.com/H-Shen/cetc-cpp-reproduce/blob/26d1976e353e90480a0767a6b68f24f1827c41bc/benchmark/run.py",
+              "access": "public"
+            },
+            {
+              "kind": "regression-tests",
+              "url": "https://github.com/H-Shen/cetc-cpp-reproduce/blob/26d1976e353e90480a0767a6b68f24f1827c41bc/tests/regress.py",
+              "access": "public"
+            },
+            {
+              "kind": "workflow",
+              "url": "https://github.com/H-Shen/cetc-cpp-reproduce/blob/26d1976e353e90480a0767a6b68f24f1827c41bc/.github/workflows/benchmark.yml",
+              "access": "public"
+            },
+            {
+              "kind": "recorded-ci-run",
+              "url": "https://github.com/H-Shen/cetc-cpp-reproduce/actions/runs/49043069068",
+              "access": "public"
+            }
+          ]
+        },
+        {
+          "id": "cetc-performance-study",
+          "statement": "The owner documents controlled OpenMP/stdexec timing comparisons across 36 kernel, graph and thread configurations, including slower cases, and records compiler and sanitizer compatibility findings.",
+          "evidence": [
+            {
+              "kind": "measurement-methodology-and-results",
+              "url": "https://github.com/H-Shen/cetc-cpp-reproduce/blob/26d1976e353e90480a0767a6b68f24f1827c41bc/docs/toolchain.md",
+              "access": "public"
+            },
+            {
+              "kind": "engineering-decisions",
+              "url": "https://github.com/H-Shen/cetc-cpp-reproduce/blob/26d1976e353e90480a0767a6b68f24f1827c41bc/docs/DECISIONS.md",
+              "access": "public"
+            },
+            {
+              "kind": "container-build",
+              "url": "https://github.com/H-Shen/cetc-cpp-reproduce/blob/26d1976e353e90480a0767a6b68f24f1827c41bc/Dockerfile",
+              "access": "public"
+            }
+          ]
+        }
+      ],
+      "verification": {
+        "instructions": [
+          "Clone the public repository and check out the specified revision.",
+          "Inspect README.md, Dockerfile, mcpp.toml and scripts/cetc.sh before running the container workflow on Linux x86-64.",
+          "Run ./scripts/cetc.sh provision to build the documented image, then ./scripts/cetc.sh verify to run the offline acceptance suite.",
+          "For the historical baseline, follow README.md: run ./scripts/cetc.sh provision --baseline-only and ./scripts/cetc.sh baseline.",
+          "Inspect out/verify/ and the emitted results.json, timings.csv, evidence.zip and logs. Check the RMAT reference counts and recorded graph hashes; compare measurements only under matched environments."
+        ],
+        "expected_result": "The documented suite passes with 35 registered algorithms, 11 parallel variants, 39 CLI/input regression cases, and RMAT 6/8/10 reference counts of 9,100 / 39,602 / 187,855. The historical baseline also passes. Timing ratios are not acceptance thresholds.",
+        "limitations": [
+          "The supported reproduction environment is Linux x86-64; virtualized or emulated timings are not equivalent to native Linux.",
+          "Reported performance measurements are owner-reported and workload-specific; raw migration measurements are not all permanently archived and CI artifacts have a 14-day retention period.",
+          "TSan experiments are documented separately and are not part of the default acceptance suite.",
+          "Toolchain provisioning pins versions but does not guarantee identical toolchain package bytes on future rebuilds.",
+          "The repository has no license file; public source availability does not imply open-source licensing. The underlying algorithms are attributed to Bader et al."
+        ],
+        "product_evaluation": "Research reproduction and engineering case study; no third-party product evaluation or independent performance reproduction is asserted."
+      }
     }
   ],
   "research": [

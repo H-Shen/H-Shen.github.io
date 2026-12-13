@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
 import slots from '../data/homepage-projects.json';
 import research from '../data/research.json';
-const artwork={"vmatool":["memory","MEMORY OBSERVABILITY"],"cutile-exact-topk":["gpu","CUDA TILE"],"libexacttopk":["ranking","DYNAMIC RANKING"],"gcc-warray-bounds-false-positive":["diagnostics","COMPILER DIAGNOSTICS"],"cpp26-skeleton":["modules","NAMED MODULES"]} as Record<string,[string,string]>;
+const artwork={"vmatool":["memory","MEMORY OBSERVABILITY"],"cutile-exact-topk":["gpu","CUDA TILE"],"libexacttopk":["ranking","DYNAMIC RANKING"],"gcc-warray-bounds-false-positive":["diagnostics","COMPILER DIAGNOSTICS"],"cpp26-skeleton":["modules","NAMED MODULES"],"triangle-counting":["graph","PARALLEL GRAPH COMPUTING"]} as Record<string,[string,string]>;
 const featuredProjects=slots.map(slug=>{
   const project=site.projects.find(p=>p.slug===slug);
   if(!project) throw new Error('Unknown homepage project: '+slug);

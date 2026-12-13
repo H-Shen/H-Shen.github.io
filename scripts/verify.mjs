@@ -5,7 +5,10 @@ const data=JSON.parse(await readFile(new URL('../src/data/site.json',import.meta
 const index=await read('index.html');
 const slots=JSON.parse(await readFile(new URL('../src/data/homepage-projects.json',import.meta.url),'utf8'));
 const cards=[...index.matchAll(/<a class="project-link" href="\/work\/([^"/]+)\/"/g)].map(match=>match[1]);
-assert.equal(slots.length,4,'Homepage must retain four project slots');
+assert.equal(slots.length,5,'Homepage must retain five project slots');
+assert.equal(new Set(slots).size,slots.length);
+assert.ok(slots.includes('triangle-counting'));
+assert.ok(slots.includes('gcc-warray-bounds-false-positive'));
 assert.deepEqual(cards,slots,'Homepage cards must match configured slots in order');
 for(const slug of slots) assert.ok(data.projects.some(p=>p.slug===slug),'Unknown homepage project: '+slug);
 const llms=await read('llms.txt');
@@ -54,8 +57,8 @@ for(const e of evidence.projects){
  for(const c of e.claims){assert.ok(c.evidence.length>0);for(const a of c.evidence){assert.ok(guide.includes(a.url));assert.ok(['private','public'].includes(a.access));}}
 }
 const artwork=[...index.matchAll(/data-artwork="([^"]+)"/g)].map(m=>m[1]);
-assert.equal(artwork.length,4);
-assert.equal(new Set(artwork).size,4);
+assert.equal(artwork.length,slots.length);
+assert.equal(new Set(artwork).size,slots.length);
 for(const a of artwork){assert.ok(index.includes('/art/'+a+'.svg'));assert.ok((await read('art/'+a+'.svg')).includes('<svg'));}
 assert.equal(await read('llms-full.txt'),llms);
 for(const value of [data.name,data.headline,data.description,data.site,data.github,data.collaboration,...data.interests]) assert.ok(llms.includes(value),value);
